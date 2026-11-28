@@ -74,6 +74,7 @@ class TasksAppManager @Inject constructor(
         ProviderName.entries
             .firstOrNull { it.authority == authority }
             .takeIf { context.packageManager.resolveContentProvider(authority, 0) != null }
+            ?.takeIf { it != ProviderName.Etar || TaskProvider.hasEtarAccess(context) }
 
 
     /**
@@ -81,6 +82,10 @@ class TasksAppManager @Inject constructor(
      */
     @WorkerThread
     fun selectProvider(selectedProvider: ProviderName?) {
+        if (selectedProvider == ProviderName.Etar && !TaskProvider.hasEtarAccess(context)) {
+            logger.warning("Etar task access requires matching signing certificates and task permissions")
+            return
+        }
         logger.info("Selecting tasks app: $selectedProvider")
 
         val selectedAuthority = selectedProvider?.authority
@@ -142,7 +147,7 @@ class TasksAppManager @Inject constructor(
     fun getDataStore(): LocalDataStore<*>? {
         val provider = currentProvider() ?: return null
         return when (provider) {
-            ProviderName.TasksOrg, ProviderName.OpenTasks -> localTaskListStoreFactory.create(provider)
+            ProviderName.TasksOrg, ProviderName.OpenTasks, ProviderName.Etar -> localTaskListStoreFactory.create(provider)
             ProviderName.JtxBoard -> localJtxCollectionStore.get()
         }
     }

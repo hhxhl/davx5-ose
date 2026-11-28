@@ -56,7 +56,8 @@ class TasksAppWatcher @Inject constructor(
             // Iterate through all supported providers and select one, if available.
             val newProvider = TaskProvider.ProviderName.entries
                 .firstOrNull { provider ->
-                    context.packageManager.resolveContentProvider(provider.authority, 0) != null
+                    context.packageManager.resolveContentProvider(provider.authority, 0) != null &&
+                        (provider != TaskProvider.ProviderName.Etar || TaskProvider.hasEtarAccess(context))
                 }
 
             // Select provider or clear setting and sync if now provider available

@@ -21,6 +21,10 @@
     <uses-permission android:name="at.techbee.jtx.permission.READ" />
     <uses-permission android:name="at.techbee.jtx.permission.WRITE" />
 
+    <!-- Etar: signature permissions, granted only with a matching certificate -->
+    <uses-permission android:name="ws.xsoh.etar.permission.READ_TASKS" />
+    <uses-permission android:name="ws.xsoh.etar.permission.WRITE_TASKS" />
+
     <application />
 
     <queries>
@@ -28,6 +32,7 @@
         <package android:name="at.techbee.jtx" />
         <package android:name="org.dmfs.tasks" />
         <package android:name="org.tasks" />
+        <package android:name="ws.xsoh.etar" />
 
         <!-- getAuthenticatorTypes() is filtered by package visibility on API 34+ -->
         <intent>

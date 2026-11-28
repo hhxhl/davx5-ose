@@ -46,9 +46,25 @@ object TaskProvider {
             minVersionCode = 103,
             minVersionName = "1.1.8.2",
             permissions = listOf("org.dmfs.permission.READ_TASKS", "org.dmfs.permission.WRITE_TASKS")
+        ),
+        Etar(
+            authority = "ws.xsoh.etar.tasks",
+            packageName = "ws.xsoh.etar",
+            minVersionCode = 58,
+            minVersionName = "1.0.58",
+            permissions = listOf("ws.xsoh.etar.permission.READ_TASKS", "ws.xsoh.etar.permission.WRITE_TASKS")
         );
     }
 
+
+    /** Etar grants its task permissions only to DAVx5 signed with the same certificate. */
+    fun hasEtarAccess(context: Context): Boolean {
+        val provider = ProviderName.Etar
+        val pm = context.packageManager
+        return pm.resolveContentProvider(provider.authority, 0)?.packageName == provider.packageName &&
+            pm.checkSignatures(context.packageName, provider.packageName) == PackageManager.SIGNATURE_MATCH &&
+            provider.permissions.all { context.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
+    }
 
     private val logger
         get() = Logger.getLogger(javaClass.name)
