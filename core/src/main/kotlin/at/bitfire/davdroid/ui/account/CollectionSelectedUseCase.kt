@@ -6,7 +6,6 @@ package at.bitfire.davdroid.ui.account
 
 import at.bitfire.davdroid.accounts.AccountId
 import at.bitfire.davdroid.di.qualifier.ApplicationScope
-import at.bitfire.davdroid.push.PushRegistrationManager
 import at.bitfire.davdroid.repository.AccountRepository
 import at.bitfire.davdroid.repository.DavCollectionRepository
 import at.bitfire.davdroid.repository.DavServiceRepository
@@ -31,7 +30,6 @@ class CollectionSelectedUseCase @Inject constructor(
     private val accountRepository: AccountRepository,
     @ApplicationScope private val applicationScope: CoroutineScope,
     private val collectionRepository: DavCollectionRepository,
-    private val pushRegistrationManager: PushRegistrationManager,
     private val serviceRepository: DavServiceRepository,
     private val syncWorkerManager: SyncWorkerManager
 ) {
@@ -42,7 +40,6 @@ class CollectionSelectedUseCase @Inject constructor(
      * After a delay of [SYNC_DELAY]:
      *
      * 1. Enqueues a one-time sync for account of the collection.
-     * 2. Updates push subscriptions for the service of the collection.
      *
      * Resets delay when called again before delay finishes.
      *
@@ -64,9 +61,6 @@ class CollectionSelectedUseCase @Inject constructor(
 
                 // enqueue sync
                 syncWorkerManager.enqueueOneTimeAllAuthorities(accountId)
-
-                // update push subscriptions
-                pushRegistrationManager.update(service.id)
 
                 // remove complete job
                 delayJobs -= accountId

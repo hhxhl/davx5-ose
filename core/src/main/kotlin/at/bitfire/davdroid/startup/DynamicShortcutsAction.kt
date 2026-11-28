@@ -28,6 +28,7 @@ class DynamicShortcutsAction @Inject constructor(
 
     override fun onAppCreate() {
         applicationScope.launch(ioDispatcher) {
+            androidx.work.WorkManager.getInstance(context).cancelUniqueWork("push-registration")
             UiUtils.updateShortcuts(context)
         }
     }

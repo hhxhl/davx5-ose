@@ -7,7 +7,6 @@ package at.bitfire.davdroid.sync
 import android.content.Context
 import androidx.annotation.VisibleForTesting
 import at.bitfire.dav4jvm.Error
-import at.bitfire.dav4jvm.QuotedStringUtils
 import at.bitfire.dav4jvm.ktor.exception.ConflictException
 import at.bitfire.dav4jvm.ktor.exception.DavException
 import at.bitfire.dav4jvm.ktor.exception.ForbiddenException
@@ -121,14 +120,6 @@ abstract class SyncManager<LocalType : LocalResource>(
 
     protected abstract val remoteCollection: WebDavCollection
 
-    /**
-     * Push-Dont-Notify header, added to PUT and DELETE requests if subscription exists.
-     */
-    private val pushDontNotifyHeader by lazy {
-        collectionInfo.pushSubscription?.let { pushSubscription ->
-            mapOf("Push-Dont-Notify" to QuotedStringUtils.asQuotedString(pushSubscription))
-        } ?: emptyMap()
-    }
 
     private val syncExceptionHandler by lazy {  // depends on injected lateinit field
         syncExceptionHandlerFactory.create(accountId, dataType)
@@ -271,8 +262,7 @@ abstract class SyncManager<LocalType : LocalResource>(
                             remoteCollection.deleteMember(
                                 fileName = fileName,
                                 ifETag = lastETag,
-                                ifScheduleTag = lastScheduleTag,
-                                additionalHeaders = pushDontNotifyHeader,
+                                ifScheduleTag = lastScheduleTag
                             )
                             numDeleted++
                         } catch (_: HttpException) {
@@ -338,8 +328,7 @@ abstract class SyncManager<LocalType : LocalResource>(
 
                     val result = remoteCollection.createMember(
                         fileName = fileName,
-                        content = upload.content,
-                        additionalHeaders = pushDontNotifyHeader
+                        content = upload.content
                     )
 
                     // success (no exception thrown)
@@ -366,8 +355,7 @@ abstract class SyncManager<LocalType : LocalResource>(
                         fileName = fileName,
                         content = upload.content,
                         ifETag = ifETag,
-                        ifScheduleTag = ifScheduleTag,
-                        additionalHeaders = pushDontNotifyHeader
+                        ifScheduleTag = ifScheduleTag
                     )
 
                     // success (no exception thrown)

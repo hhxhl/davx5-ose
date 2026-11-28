@@ -24,7 +24,6 @@ import androidx.work.WorkerParameters
 import at.bitfire.dav4jvm.ktor.exception.UnauthorizedException
 import at.bitfire.davdroid.R
 import at.bitfire.davdroid.network.HttpClientBuilder
-import at.bitfire.davdroid.push.PushRegistrationManager
 import at.bitfire.davdroid.repository.AccountRepository
 import at.bitfire.davdroid.repository.DavServiceRepository
 import at.bitfire.davdroid.sync.SyncNotificationManager
@@ -67,7 +66,6 @@ class RefreshCollectionsWorker @AssistedInject constructor(
     private val logger: Logger,
     private val notificationRegistry: NotificationRegistry,
     private val principalsRefresherFactory: PrincipalsRefresher.Factory,
-    private val pushRegistrationManager: PushRegistrationManager,
     private val serviceRefresherFactory: ServiceRefresher.Factory,
     private val serviceRepository: DavServiceRepository,
     private val syncNotificationManagerFactory: SyncNotificationManager.Factory
@@ -202,9 +200,6 @@ class RefreshCollectionsWorker @AssistedInject constructor(
 
         // credentials were accepted
         syncNotificationManagerFactory.create(accountId).dismissAuthenticationFailed()
-
-        // update push registrations
-        pushRegistrationManager.update(serviceId)
 
         // Success
         return Result.success()

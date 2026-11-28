@@ -19,7 +19,6 @@ import at.bitfire.davdroid.accounts.AccountId
 import at.bitfire.davdroid.accounts.AndroidAccountProvider
 import at.bitfire.davdroid.accounts.DbAccountId
 import at.bitfire.davdroid.accounts.LegacyAccount
-import at.bitfire.davdroid.push.PushNotificationManager
 import at.bitfire.davdroid.repository.AccountRepository
 import at.bitfire.davdroid.settings.AccountSettingsFactory
 import at.bitfire.davdroid.sync.AddressBookSyncer
@@ -114,9 +113,6 @@ abstract class BaseSyncWorker(
     lateinit var notificationRegistry: NotificationRegistry
 
     @Inject
-    lateinit var pushNotificationManager: PushNotificationManager
-
-    @Inject
     lateinit var syncConditionsFactory: SyncConditions.Factory
 
     @Inject
@@ -140,9 +136,6 @@ abstract class BaseSyncWorker(
             logger.info("There's already another worker running for $syncTag, skipping")
             return Result.success()
         }
-
-        // Dismiss any pending push notification
-        pushNotificationManager.dismiss(accountId, dataType)
 
         try {
             val accountSettings = try {

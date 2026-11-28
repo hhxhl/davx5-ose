@@ -103,9 +103,6 @@ fun CollectionScreen(
         localItemCounts = model.localItemCounts.collectAsStateWithLifecycle(initialValue = emptyList()).value,
         pastEventTimeLimit = model.pastEventTimeLimit.collectAsStateWithLifecycle(null).value,
         lastSynced = model.lastSynced.collectAsStateWithLifecycle(emptyList()).value,
-        supportsWebPush = collection.supportsWebPush,
-        pushSubscriptionCreated = collection.pushSubscriptionCreated,
-        pushSubscriptionExpires = collection.pushSubscriptionExpires,
         url = collection.url.toString(),
         onDelete = model::delete,
         onNavUp = onNavUp
@@ -132,9 +129,6 @@ fun CollectionScreen(
     lastSynced: List<DavSyncStatsRepository.LastSynced> = emptyList(),
     localItemCounts: List<CollectionScreenViewModel.LocalItemsCount>,
     pastEventTimeLimit: Int?,
-    supportsWebPush: Boolean = false,
-    pushSubscriptionCreated: Long? = null,
-    pushSubscriptionExpires: Long? = null,
     url: String,
     onDelete: () -> Unit = {},
     onNavUp: () -> Unit = {}
@@ -325,24 +319,6 @@ fun CollectionScreen(
                             }
                         }
 
-                    if (supportsWebPush) {
-                        val text =
-                            if (pushSubscriptionCreated != null && pushSubscriptionExpires != null) {
-                                val formatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT).withZone(ZoneId.systemDefault())
-                                stringResource(
-                                    R.string.collection_push_subscribed_at,
-                                    formatter.format(Instant.ofEpochSecond(pushSubscriptionCreated)),
-                                    formatter.format(Instant.ofEpochSecond(pushSubscriptionExpires))
-                                )
-                            } else
-                                stringResource(R.string.collection_push_web_push)
-                        CollectionScreen_Entry(
-                            icon = Icons.Default.CloudSync,
-                            title = stringResource(R.string.collection_push_support),
-                            text = text
-                        )
-                    }
-
                     CollectionScreen_Entry(
                         title = stringResource(R.string.collection_url),
                         isLast = true
@@ -443,10 +419,7 @@ fun CollectionScreen_Preview() {
                 modified = 0,
                 deleted = 1
             )
-        ),
-        supportsWebPush = true,
-        pushSubscriptionCreated = 1731846565,
-        pushSubscriptionExpires = 1731847565
+        )
     )
 }
 

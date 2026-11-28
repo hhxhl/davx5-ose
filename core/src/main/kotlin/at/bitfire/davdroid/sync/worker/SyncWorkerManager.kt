@@ -23,7 +23,6 @@ import androidx.work.WorkQuery
 import androidx.work.WorkRequest
 import androidx.work.await
 import at.bitfire.davdroid.accounts.AccountId
-import at.bitfire.davdroid.push.PushNotificationManager
 import at.bitfire.davdroid.sync.ResyncType
 import at.bitfire.davdroid.sync.SyncDataType
 import at.bitfire.davdroid.sync.TasksAppManager
@@ -53,7 +52,6 @@ import javax.inject.Inject
 class SyncWorkerManager @Inject constructor(
     @ApplicationContext val context: Context,
     val logger: Logger,
-    val pushNotificationManager: Lazy<PushNotificationManager>,
     val tasksAppManager: Lazy<TasksAppManager>
 ) {
 
@@ -134,7 +132,6 @@ class SyncWorkerManager @Inject constructor(
      * @param manual        user-initiated sync (ignores network checks)
      * @param resync        whether to request (full) re-synchronization (`null` for normal sync)
      * @param fromUpload    whether this sync is initiated by a local change
-     * @param fromPush      whether this sync is initiated by a push notification
      *
      * @return existing or newly created worker name
      */
@@ -143,10 +140,9 @@ class SyncWorkerManager @Inject constructor(
         dataType: SyncDataType,
         manual: Boolean = false,
         resync: ResyncType? = null,
-        fromUpload: Boolean = false,
-        fromPush: Boolean = false
+        fromUpload: Boolean = false
     ): String {
-        logger.info("Enqueueing unique worker for account=$accountId, dataType=$dataType, manual=$manual, resync=$resync, fromUpload=$fromUpload, fromPush=$fromPush")
+        logger.info("Enqueueing unique worker for account=$accountId, dataType=$dataType, manual=$manual, resync=$resync, fromUpload=$fromUpload")
 
         // enqueue and start syncing
         val name = OneTimeSyncWorker.workerName(accountId, dataType)
@@ -157,9 +153,6 @@ class SyncWorkerManager @Inject constructor(
             resync = resync,
             fromUpload = fromUpload
         )
-
-        if (fromPush)
-            pushNotificationManager.get().notify(accountId, dataType)
 
         /* We want to append only one work request, regardless of how many sync requests came in.
         So we have to append the work one time, and as soon as there is already a pending
@@ -192,8 +185,7 @@ class SyncWorkerManager @Inject constructor(
         accountId: AccountId,
         manual: Boolean = false,
         resync: ResyncType? = null,
-        fromUpload: Boolean = false,
-        fromPush: Boolean = false
+        fromUpload: Boolean = false
     ) {
         for (dataType in SyncDataType.entries)
             enqueueOneTime(
@@ -201,8 +193,7 @@ class SyncWorkerManager @Inject constructor(
                 dataType = dataType,
                 manual = manual,
                 resync = resync,
-                fromUpload = fromUpload,
-                fromPush = fromPush
+                fromUpload = fromUpload
             )
     }
 

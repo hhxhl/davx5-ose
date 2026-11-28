@@ -7,7 +7,6 @@ package at.bitfire.davdroid.servicedetection
 import at.bitfire.dav4jvm.Property
 import at.bitfire.dav4jvm.property.caldav.CalDAV
 import at.bitfire.dav4jvm.property.carddav.CardDAV
-import at.bitfire.dav4jvm.property.push.WebDAVPush
 import at.bitfire.dav4jvm.property.webdav.WebDAV
 import at.bitfire.davdroid.db.Collection
 import at.bitfire.davdroid.db.Service
@@ -23,9 +22,7 @@ object ServiceDetectionUtils {
             WebDAV.CurrentUserPrivilegeSet,
             WebDAV.DisplayName,
             WebDAV.Owner,
-            WebDAV.ResourceType,
-            WebDAVPush.Transports,
-            WebDAVPush.Topic
+            WebDAV.ResourceType
         ) + when (serviceType) {        // service-specific CalDAV/CardDAV properties
             Service.TYPE_CARDDAV -> arrayOf(
                 CardDAV.AddressbookDescription

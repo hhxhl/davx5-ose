@@ -14,7 +14,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.net.toUri
 import at.bitfire.davdroid.ui.accountscheck.AccountsCheckActivity
 import at.bitfire.davdroid.ui.debuginfo.DebugInfoActivity
-import at.bitfire.davdroid.ui.push.PushSettingsActivity
 import com.davx5.feature.experimentalsettings.api.ExperimentalSettingsUi
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.Optional
@@ -60,9 +59,6 @@ class AppSettingsActivity: AppCompatActivity() {
                 },
                 onNavPermissionsScreen = {
                     startActivity(Intent(this, PermissionsActivity::class.java))
-                },
-                onNavPushSettings = {
-                    startActivity(Intent(this, PushSettingsActivity::class.java))
                 },
                 onNavAccountsCheck = {
                     startActivity(Intent(this, AccountsCheckActivity::class.java))

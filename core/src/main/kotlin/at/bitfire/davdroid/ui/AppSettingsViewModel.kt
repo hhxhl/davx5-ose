@@ -18,14 +18,10 @@ import at.bitfire.cert4android.CustomCertStore
 import at.bitfire.davdroid.R
 import at.bitfire.davdroid.di.qualifier.IoDispatcher
 import at.bitfire.davdroid.permissions.PermissionUtils
-import at.bitfire.davdroid.push.PushDistributorManager
 import at.bitfire.davdroid.repository.PreferenceRepository
 import at.bitfire.davdroid.settings.Settings
 import at.bitfire.davdroid.settings.SettingsManager
 import at.bitfire.davdroid.sync.TasksAppManager
-import at.bitfire.davdroid.ui.PushSummary.PushDisabled
-import at.bitfire.davdroid.ui.PushSummary.PushEnabled
-import at.bitfire.davdroid.ui.PushSummary.PushLoading
 import at.bitfire.davdroid.ui.intro.BackupsPage
 import at.bitfire.davdroid.ui.intro.BatteryOptimizationsPageViewModel
 import at.bitfire.davdroid.ui.intro.OpenSourcePage
@@ -49,7 +45,6 @@ class AppSettingsViewModel @Inject constructor(
     private val customCertStore: Optional<CustomCertStore>,
     @IoDispatcher private val ioDispatcher: CoroutineDispatcher,
     private val preferences: PreferenceRepository,
-    private val pushDistributorManager: PushDistributorManager,
     private val settings: SettingsManager,
     tasksAppManager: TasksAppManager
 ) : ViewModel() {
@@ -137,54 +132,4 @@ class AppSettingsViewModel @Inject constructor(
     val tasksAppIcon = appInfoFlow.map { it?.loadIcon(pm) }
 
 
-    // push
-
-    //TODO: Listen to changes and update this when Push settings are changed
-    private val _pushSummary = MutableStateFlow<PushSummary>(PushLoading)
-    val pushSummary = _pushSummary.asStateFlow()
-
-    private fun loadPushConfiguration() {
-        _pushSummary.value = if (pushDistributorManager.isPushEnabled()) {
-            val (appName, appIcon) = getPushDistributorInfo()
-            PushEnabled(appName = appName, appIcon = appIcon)
-        } else {
-            PushDisabled
-        }
-    }
-
-    private fun getPushDistributorInfo(): Pair<String, Drawable?> {
-        return when (val packageName = pushDistributorManager.getSelectedDistributor()) {
-            null -> {
-                context.getString(R.string.app_settings_unifiedpush_no_endpoint) to null
-            }
-            context.packageName -> {
-                val appName = context.getString(R.string.app_settings_unifiedpush_distributor_fcm)
-                val appIcon = ContextCompat.getDrawable(context, R.drawable.product_logomark_cloud_messaging_full_color)
-                appName to appIcon
-            }
-            else -> {
-                try {
-                    val applicationInfo = pm.getApplicationInfo(packageName, 0)
-                    val appName = pm.getApplicationLabel(applicationInfo).toString()
-                    val appIcon = pm.getApplicationIcon(applicationInfo)
-                    appName to appIcon
-                } catch (_: NameNotFoundException) {
-                    // Failed to load the app name, use package name instead
-                    packageName to null
-                }
-            }
-        }
-    }
-
-    init {
-        viewModelScope.launch(ioDispatcher) {
-            loadPushConfiguration()
-        }
-    }
-}
-
-sealed interface PushSummary {
-    object PushLoading : PushSummary
-    object PushDisabled : PushSummary
-    data class PushEnabled(val appName: String, val appIcon: Drawable?) : PushSummary
 }

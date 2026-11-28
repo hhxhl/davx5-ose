@@ -54,9 +54,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import at.bitfire.davdroid.R
 import at.bitfire.davdroid.settings.Settings
-import at.bitfire.davdroid.ui.PushSummary.PushDisabled
-import at.bitfire.davdroid.ui.PushSummary.PushEnabled
-import at.bitfire.davdroid.ui.PushSummary.PushLoading
 import at.bitfire.davdroid.ui.composable.AppTheme
 import at.bitfire.davdroid.ui.composable.EditTextInputDialog
 import at.bitfire.davdroid.ui.composable.MultipleChoiceInputDialog
@@ -75,7 +72,6 @@ fun AppSettingsScreen(
     onNavPermissionsScreen: () -> Unit,
     onShowNotificationSettings: () -> Unit,
     onNavTasksScreen: () -> Unit,
-    onNavPushSettings:() -> Unit,
     onNavAccountsCheck: () -> Unit,
     onNavUp: () -> Unit,
     model: AppSettingsViewModel = viewModel()
@@ -114,12 +110,10 @@ fun AppSettingsScreen(
             onLauncherIconHiddenChanged = model::updateLauncherIconHidden,
             onResetHints = model::resetHints,
 
-            // Integration (Tasks, Push and accounts)
+            // Integration (Tasks and accounts)
             tasksAppName = model.tasksAppName.collectAsStateWithLifecycle(null).value ?: stringResource(R.string.app_settings_tasks_provider_none),
             tasksAppIcon = model.tasksAppIcon.collectAsStateWithLifecycle(null).value,
             onNavTasksScreen = onNavTasksScreen,
-            pushSummary = model.pushSummary.collectAsState().value,
-            onNavPushSettings = onNavPushSettings,
             onNavAccountsCheck = onNavAccountsCheck
         )
     }
@@ -160,8 +154,6 @@ fun AppSettingsScreen(
     tasksAppName: String,
     tasksAppIcon: Drawable?,
     onNavTasksScreen: () -> Unit,
-    pushSummary: PushSummary,
-    onNavPushSettings:() -> Unit,
     onNavAccountsCheck: () -> Unit,
 
     onShowNotificationSettings: () -> Unit,
@@ -254,8 +246,6 @@ fun AppSettingsScreen(
                     tasksAppName = tasksAppName,
                     tasksAppIcon = tasksAppIcon,
                     onNavTasksScreen = onNavTasksScreen,
-                    pushSummary = pushSummary,
-                    onNavPushSettings = onNavPushSettings,
                     onNavAccountsCheck = onNavAccountsCheck
                 )
 
@@ -295,12 +285,7 @@ fun AppSettingsScreen_Preview() {
             onResetHints = {},
             tasksAppName = "No tasks app",
             tasksAppIcon = null,
-            pushSummary = PushEnabled(
-                appName = "FCM (Google Play)",
-                appIcon = ContextCompat.getDrawable(LocalContext.current, R.drawable.product_logomark_cloud_messaging_full_color)
-            ),
             onNavTasksScreen = {},
-            onNavPushSettings = {},
             onNavAccountsCheck = {}
         )
     }
@@ -574,8 +559,6 @@ fun AppSettings_Integration(
     tasksAppName: String,
     tasksAppIcon: Drawable? = null,
     onNavTasksScreen: () -> Unit = {},
-    pushSummary: PushSummary,
-    onNavPushSettings: () -> Unit,
     onNavAccountsCheck: () -> Unit
 ) {
     SettingsHeader(divider = true) {
@@ -594,7 +577,6 @@ fun AppSettings_Integration(
         onClick = onNavTasksScreen
     )
 
-    PushSetting(pushSummary, onNavPushSettings)
 
     Setting(
         icon = Icons.Default.ManageAccounts,
@@ -604,37 +586,3 @@ fun AppSettings_Integration(
     )
 }
 
-@Composable
-private fun PushSetting(
-    pushSummary: PushSummary,
-    onNavPushSettings: () -> Unit
-) {
-    val appIconBitmap = remember(pushSummary) {
-        (pushSummary as? PushEnabled)?.appIcon?.toBitmap()?.asImageBitmap()
-    }
-
-    Setting(
-        name = {
-            Text(
-                text = stringResource(R.string.app_settings_push_title),
-                style = MaterialTheme.typography.bodyLarge
-            )
-        },
-        icon = {
-            if (appIconBitmap != null) {
-                Image(bitmap = appIconBitmap, contentDescription = null)
-            }
-        },
-        summary = buildPushSummary(pushSummary),
-        onClick = onNavPushSettings
-    )
-}
-
-@Composable
-private fun buildPushSummary(pushSummary: PushSummary): String {
-    return when (pushSummary) {
-        PushLoading -> ""
-        PushDisabled -> stringResource(R.string.app_settings_push_disabled_summary)
-        is PushEnabled -> stringResource(R.string.app_settings_push_enabled_summary, pushSummary.appName)
-    }
-}
