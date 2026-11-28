@@ -116,6 +116,8 @@ fun PermissionsScreen(
         openTasksAvailable = model.openTasksAvailable,
         tasksOrgAvailable = model.tasksOrgAvailable,
         jtxAvailable = model.jtxAvailable,
+        etarAvailable = model.etarAvailable,
+        etarAccessible = model.etarAccessible,
         modifier = modifier
     )
 }
@@ -128,7 +130,9 @@ fun PermissionsScreen(
     openTasksAvailable: Boolean?,
     tasksOrgAvailable: Boolean?,
     jtxAvailable: Boolean?,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    etarAvailable: Boolean = false,
+    etarAccessible: Boolean = false
 ) {
     Column(
         modifier = modifier
@@ -232,6 +236,14 @@ fun PermissionsScreen(
                     permissions = TaskProvider.ProviderName.TasksOrg.requiredPermissions(),
                     modifier = Modifier.padding(vertical = 4.dp)
                 )
+
+            // Signature permissions cannot be requested by a runtime permission switch.
+            if (etarAvailable) {
+                Text(stringResource(R.string.permissions_etar_title), style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.padding(top = 4.dp))
+                Text(stringResource(if (etarAccessible) R.string.permissions_etar_granted else R.string.permissions_etar_signature_required),
+                    style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = 4.dp))
+            }
 
             Text(
                 text = stringResource(R.string.permissions_app_settings_hint),

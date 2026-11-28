@@ -29,6 +29,10 @@ class PermissionsViewModel @Inject constructor(
         private set
     var tasksOrgAvailable by mutableStateOf(false)
         private set
+    var etarAvailable by mutableStateOf(false)
+        private set
+    var etarAccessible by mutableStateOf(false)
+        private set
     var jtxAvailable by mutableStateOf(false)
         private set
 
@@ -51,6 +55,8 @@ class PermissionsViewModel @Inject constructor(
 
         openTasksAvailable = pm.resolveContentProvider(TaskProvider.ProviderName.OpenTasks.authority, 0) != null
         tasksOrgAvailable = pm.resolveContentProvider(TaskProvider.ProviderName.TasksOrg.authority, 0) != null
+        etarAvailable = pm.resolveContentProvider(TaskProvider.ProviderName.Etar.authority, 0) != null
+        etarAccessible = TaskProvider.hasEtarAccess(context)
         jtxAvailable = pm.resolveContentProvider(TaskProvider.ProviderName.JtxBoard.authority, 0) != null
     }
 

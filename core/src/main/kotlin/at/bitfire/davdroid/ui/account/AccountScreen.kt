@@ -419,7 +419,7 @@ fun AccountScreen(
 
                                 idxCalDav -> {
                                     val permissions = PermissionUtils.CALENDAR_PERMISSIONS.toMutableList()
-                                    if (currentTasksProvider != null)
+                                    if (currentTasksProvider != null && currentTasksProvider != TaskProvider.ProviderName.Etar)
                                         permissions += currentTasksProvider.requiredPermissions()
                                     AccountScreen_ServiceTab(
                                         requiredPermissions = permissions,

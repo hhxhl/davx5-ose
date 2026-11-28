@@ -149,7 +149,8 @@ class DebugInfoGenerator @Inject constructor(
                 context.packageName,
                 TaskProvider.ProviderName.JtxBoard.packageName,     // jtx Board
                 TaskProvider.ProviderName.OpenTasks.packageName,    // OpenTasks
-                TaskProvider.ProviderName.TasksOrg.packageName      // tasks.org
+                TaskProvider.ProviderName.TasksOrg.packageName,     // tasks.org
+                TaskProvider.ProviderName.Etar.packageName          // Etar
             )
             // ... and info about contact and calendar provider
             for (authority in arrayOf(ContactsContract.AUTHORITY, CalendarContract.AUTHORITY))
@@ -640,6 +641,8 @@ class DebugInfoGenerator @Inject constructor(
                     TaskProvider.ProviderName.OpenTasks.authority).asCalendarSyncAdapter(account), "OpenTasks task(s)"),
                 AccountDumpInfo(account, TaskProvider.ProviderName.TasksOrg.authority, TaskContract.Tasks.getContentUri(
                     TaskProvider.ProviderName.TasksOrg.authority).asCalendarSyncAdapter(account), "tasks.org task(s)"),
+                AccountDumpInfo(account, TaskProvider.ProviderName.Etar.authority, TaskContract.Tasks.getContentUri(
+                    TaskProvider.ProviderName.Etar.authority).asCalendarSyncAdapter(account), "Etar task(s)"),
                 AccountDumpInfo(account, ContactsContract.AUTHORITY, ContactsContract.RawContacts.CONTENT_URI.asContactsSyncAdapter(account), "wrongly assigned raw contact(s)")
             )
 

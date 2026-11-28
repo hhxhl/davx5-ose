@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intro_tasks_etar">Etar</string>
+    <string name="intro_tasks_etar_missing">Install the compatible Etar build (1.0.58 or newer).</string>
+    <string name="intro_tasks_etar_info">Synchronize tasks with Etar.</string>
+    <string name="permissions_etar_title">Etar tasks</string>
+    <string name="permissions_etar_granted">Access granted by matching signing certificate.</string>
+    <string name="permissions_etar_signature_required">Etar and DAVx⁵ must use the same signing certificate and task permissions.</string>
+</resources>

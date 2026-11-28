@@ -55,6 +55,11 @@ class TasksViewModel @Inject constructor(
     val tasksOrgSelected = currentProvider.map { it == TaskProvider.ProviderName.TasksOrg }
     val openTasksSelected = currentProvider.map { it == TaskProvider.ProviderName.OpenTasks }
 
+    val etarSelected = currentProvider.map { it == TaskProvider.ProviderName.Etar }
+
+    var etarInstalled by mutableStateOf(false)
+    var etarAccessible by mutableStateOf(false)
+
     var jtxInstalled by mutableStateOf(false)
     var tasksOrgInstalled by mutableStateOf(false)
     var openTasksInstalled by mutableStateOf(false)
@@ -62,6 +67,8 @@ class TasksViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             packageChangedFlow(context).collect {
+                etarInstalled = context.packageManager.resolveContentProvider(TaskProvider.ProviderName.Etar.authority, 0) != null
+                etarAccessible = TaskProvider.hasEtarAccess(context)
                 jtxInstalled = isInstalled(TaskProvider.ProviderName.JtxBoard.packageName)
                 tasksOrgInstalled = isInstalled(TaskProvider.ProviderName.TasksOrg.packageName)
                 openTasksInstalled = isInstalled(TaskProvider.ProviderName.OpenTasks.packageName)

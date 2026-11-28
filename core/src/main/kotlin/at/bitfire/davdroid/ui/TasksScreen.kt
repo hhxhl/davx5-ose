@@ -22,6 +22,7 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
@@ -94,6 +95,8 @@ fun TasksCard(
     val openTasksInstalled = model.openTasksInstalled
     val openTasksSelected by model.openTasksSelected.collectAsStateWithLifecycle(false)
 
+    val etarSelected by model.etarSelected.collectAsStateWithLifecycle(false)
+
     val showAgain by model.showAgain.collectAsStateWithLifecycle(true)
 
     TasksCard(
@@ -103,6 +106,9 @@ fun TasksCard(
         tasksOrgInstalled = tasksOrgInstalled,
         openTasksSelected = openTasksSelected,
         openTasksInstalled = openTasksInstalled,
+        etarSelected = etarSelected,
+        etarInstalled = model.etarInstalled,
+        etarAccessible = model.etarAccessible,
         showAgain = showAgain,
         onSetShowAgain = model::setShowAgain,
         onProviderSelected = { provider ->
@@ -135,6 +141,9 @@ fun TasksCard(
     tasksOrgInstalled: Boolean,
     openTasksSelected: Boolean,
     openTasksInstalled: Boolean,
+    etarSelected: Boolean = false,
+    etarInstalled: Boolean = false,
+    etarAccessible: Boolean = false,
     onProviderSelected: (TaskProvider.ProviderName) -> Unit = {},
     installApp: (String) -> Unit = {},
     showAgain: Boolean,
@@ -206,6 +215,27 @@ fun TasksCard(
                     .fillMaxWidth()
                     .padding(top = 12.dp)
             )
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth().padding(top = 12.dp)
+            ) {
+                RadioButton(
+                    selected = etarSelected,
+                    enabled = etarAccessible,
+                    onClick = { onProviderSelected(TaskProvider.ProviderName.Etar) }
+                )
+                Column(Modifier.weight(1f).clickable(enabled = etarAccessible) {
+                    onProviderSelected(TaskProvider.ProviderName.Etar)
+                }) {
+                    Text(stringResource(R.string.intro_tasks_etar), style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(when {
+                        !etarInstalled -> R.string.intro_tasks_etar_missing
+                        !etarAccessible -> R.string.permissions_etar_signature_required
+                        else -> R.string.intro_tasks_etar_info
+                    }), style = MaterialTheme.typography.bodyMedium)
+                }
+            }
 
             Row(
                 verticalAlignment = Alignment.CenterVertically,
