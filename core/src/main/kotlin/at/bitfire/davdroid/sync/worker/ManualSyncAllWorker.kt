@@ -47,7 +47,12 @@ class ManualSyncAllWorker @AssistedInject constructor(
                 WORK_NAME,
                 ExistingWorkPolicy.KEEP,
                 OneTimeWorkRequestBuilder<ManualSyncAllWorker>()
-                    .setExpedited(androidx.work.OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
+                    .apply {
+                        // Pre-Android 12 expedited work requires foreground info.
+                        // This small dispatch worker does not need a foreground service.
+                        if (android.os.Build.VERSION.SDK_INT >= 31)
+                            setExpedited(androidx.work.OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
+                    }
                     .build()
             )
     }
