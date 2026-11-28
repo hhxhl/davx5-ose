@@ -22,9 +22,6 @@ import at.bitfire.dav4jvm.property.caldav.Source
 import at.bitfire.dav4jvm.property.caldav.SupportedCalendarComponentSet
 import at.bitfire.dav4jvm.property.carddav.AddressbookDescription
 import at.bitfire.dav4jvm.property.carddav.CardDAV
-import at.bitfire.dav4jvm.property.push.PushTransports
-import at.bitfire.dav4jvm.property.push.Topic
-import at.bitfire.dav4jvm.property.push.WebPush
 import at.bitfire.dav4jvm.property.webdav.CurrentUserPrivilegeSet
 import at.bitfire.dav4jvm.property.webdav.DisplayName
 import at.bitfire.dav4jvm.property.webdav.ResourceType
@@ -51,7 +48,6 @@ annotation class CollectionType
         Index("serviceId","type"),
         Index("homeSetId","type"),
         Index("ownerId","type"),
-        Index("pushTopic","type"),
         Index("url")
     ]
 )
@@ -130,30 +126,7 @@ data class Collection(
     val source: Url? = null,
 
     /** whether this collection has been selected for synchronization */
-    val sync: Boolean = false,
-
-    /** WebDAV-Push topic */
-    val pushTopic: String? = null,
-
-    /** WebDAV-Push: whether this collection supports the Web Push Transport */
-    @ColumnInfo(defaultValue = "0")
-    val supportsWebPush: Boolean = false,
-
-    /** WebDAV-Push: VAPID public key */
-    val pushVapidKey: String? = null,
-
-    /** WebDAV-Push: subscription URL */
-    val pushSubscription: String? = null,
-
-    /** WebDAV-Push: push resource (= UP endpoint) that has been used to create/update [pushSubscription] */
-    val pushRegisteredEndpoint: String? = null,
-
-    /** WebDAV-Push: when the [pushSubscription] expires for the given [pushRegisteredEndpoint] (timestamp
-    in epoch seconds, used to determine whether we need to re-subscribe) */
-    val pushSubscriptionExpires: Long? = null,
-
-    /** WebDAV-Push: when the [pushSubscription] was created/updated (timestamp) */
-    val pushSubscriptionCreated: Long? = null
+    val sync: Boolean = false
 
 ) {
     init {
@@ -234,18 +207,6 @@ data class Collection(
                 }
             }
 
-            // WebDAV-Push
-            var supportsWebPush = false
-            var vapidPublicKey: String? = null
-            dav[PushTransports::class.java]?.let { pushTransports ->
-                for (transport in pushTransports.transports)
-                    if (transport is WebPush) {
-                        supportsWebPush = true
-                        vapidPublicKey = transport.vapidPublicKey?.key
-                    }
-            }
-            val pushTopic = dav[Topic::class.java]?.topic
-
             return Collection(
                 type = type,
                 url = url,
@@ -258,10 +219,7 @@ data class Collection(
                 supportsVEVENT = supportsVEVENT,
                 supportsVTODO = supportsVTODO,
                 supportsVJOURNAL = supportsVJOURNAL,
-                source = source,
-                supportsWebPush = supportsWebPush,
-                pushVapidKey = vapidPublicKey,
-                pushTopic = pushTopic
+                source = source
             )
         }
 

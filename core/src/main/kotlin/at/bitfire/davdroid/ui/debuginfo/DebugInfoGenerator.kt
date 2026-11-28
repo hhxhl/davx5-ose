@@ -328,7 +328,7 @@ class DebugInfoGenerator @Inject constructor(
 
         // database dump
         writer.append("\n\n\nDATABASE DUMP\n\n")
-        db.dump(writer, arrayOf("webdav_document"))
+        db.dump(writer, emptyArray())
 
         // app settings
         writer.append("\nAPP SETTINGS\n\n")

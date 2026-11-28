@@ -12,18 +12,12 @@ import android.database.sqlite.SQLiteQueryBuilder
 import androidx.core.app.NotificationCompat
 import androidx.core.app.TaskStackBuilder
 import androidx.core.database.getStringOrNull
-import androidx.room.AutoMigration
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
-import androidx.room.migration.AutoMigrationSpec
-import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import at.bitfire.davdroid.R
-import at.bitfire.davdroid.db.migration.AutoMigration12
-import at.bitfire.davdroid.db.migration.AutoMigration16
-import at.bitfire.davdroid.db.migration.AutoMigration18
 import at.bitfire.davdroid.resource.local.AddressBookAccountManager
 import at.bitfire.davdroid.ui.AccountsActivity
 import at.bitfire.davdroid.ui.NotificationRegistry
@@ -51,23 +45,8 @@ import javax.inject.Singleton
     HomeSet::class,
     Principal::class,
     Service::class,
-    SyncStats::class,
-    WebDavDocument::class,
-    WebDavMount::class
-], exportSchema = true, version = 21, autoMigrations = [
-    AutoMigration(from = 20, to = 21),      // service: add accountId
-    AutoMigration(from = 19, to = 20),      // add account, account_setting
-    AutoMigration(from = 18, to = 19),      // collection: add pushRegisteredEndpoint
-    AutoMigration(from = 17, to = 18, spec = AutoMigration18::class),
-    AutoMigration(from = 16, to = 17),      // collection: add VAPID key
-    AutoMigration(from = 15, to = 16, spec = AutoMigration16::class),
-    AutoMigration(from = 14, to = 15),
-    AutoMigration(from = 13, to = 14),
-    AutoMigration(from = 12, to = 13),
-    AutoMigration(from = 11, to = 12, spec = AutoMigration12::class),
-    AutoMigration(from = 10, to = 11),
-    AutoMigration(from = 9, to = 10)
-])
+    SyncStats::class
+], exportSchema = true, version = 22)
 @TypeConverters(Converters::class)
 abstract class AppDatabase: RoomDatabase() {
 
@@ -80,17 +59,10 @@ abstract class AppDatabase: RoomDatabase() {
         fun appDatabase(
             accountManager: AccountManager,
             addressBookAccountManager: Lazy<AddressBookAccountManager>,
-            autoMigrations: Set<@JvmSuppressWildcards AutoMigrationSpec>,
             @ApplicationContext context: Context,
-            manualMigrations: Set<@JvmSuppressWildcards Migration>,
             notificationRegistry: NotificationRegistry
         ): AppDatabase = Room
             .databaseBuilder(context, AppDatabase::class.java, "services.db")
-            .addMigrations(*manualMigrations.toTypedArray())
-            .apply {
-                for (spec in autoMigrations)
-                    addAutoMigrationSpec(spec)
-            }
             .fallbackToDestructiveMigration(dropAllTables = true)   // as a last fallback, recreate database instead of crashing
             .addCallback(object: Callback() {
                 override fun onCreate(db: SupportSQLiteDatabase) {
@@ -138,8 +110,6 @@ abstract class AppDatabase: RoomDatabase() {
     abstract fun principalDao(): PrincipalDao
     abstract fun serviceDao(): ServiceDao
     abstract fun syncStatsDao(): SyncStatsDao
-    abstract fun webDavDocumentDao(): WebDavDocumentDao
-    abstract fun webDavMountDao(): WebDavMountDao
 
 
     // helpers
