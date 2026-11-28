@@ -102,6 +102,15 @@ class AppSettingsViewModel @Inject constructor(
 
     // user interface
 
+    private val _launcherIconHidden = MutableStateFlow(LauncherIcon.isHidden(context))
+    val launcherIconHidden = _launcherIconHidden.asStateFlow()
+
+    fun updateLauncherIconHidden(hidden: Boolean) {
+        LauncherIcon.setHidden(context, hidden)
+        _launcherIconHidden.value = LauncherIcon.isHidden(context)
+        if (!hidden) UiUtils.updateShortcuts(context)
+    }
+
     fun theme() = settings.getIntFlow(Settings.PREFERRED_THEME)
     fun updateTheme(theme: Int) {
         settings.putInt(Settings.PREFERRED_THEME, theme)

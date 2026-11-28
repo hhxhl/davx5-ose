@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_settings_hide_launcher_icon">隐藏图标</string>
+    <string name="app_settings_hide_launcher_icon_on">已隐藏。长按 DAVx⁵ 同步磁贴或打开应用偏好设置可恢复图标。</string>
+    <string name="app_settings_hide_launcher_icon_off">隐藏桌面启动图标，不影响同步。建议先添加同步磁贴，方便重新打开设置。</string>
+    <string name="manual_sync_tile">DAVx⁵ 同步</string>
+    <string name="manual_sync_requested">已提交同步请求</string>
+    <string name="manual_sync_request_failed">无法提交同步请求</string>
+</resources>

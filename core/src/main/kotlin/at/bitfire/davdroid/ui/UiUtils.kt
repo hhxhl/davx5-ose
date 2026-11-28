@@ -79,6 +79,7 @@ object UiUtils {
     }
 
     fun updateShortcuts(context: Context) {
+        if (LauncherIcon.isHidden(context)) return
         if (Build.VERSION.SDK_INT >= 25)
             context.getSystemService<ShortcutManager>()?.let { shortcutManager ->
                 try {

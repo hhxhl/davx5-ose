@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_settings_hide_launcher_icon">Hide launcher icon</string>
+    <string name="app_settings_hide_launcher_icon_on">Hidden. Long-press the DAVx⁵ sync tile or open app preferences to restore it.</string>
+    <string name="app_settings_hide_launcher_icon_off">Hide the launcher icon without disabling synchronization. Add the sync tile first for easy access.</string>
+    <string name="manual_sync_tile">DAVx⁵ sync</string>
+    <string name="manual_sync_requested">Sync requested</string>
+    <string name="manual_sync_request_failed">Could not request sync</string>
+</resources>

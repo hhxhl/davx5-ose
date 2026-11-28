@@ -110,6 +110,8 @@ fun AppSettingsScreen(
             onShowNotificationSettings = onShowNotificationSettings,
             theme = model.theme().collectAsStateWithLifecycle(null).value ?: Settings.PREFERRED_THEME_DEFAULT,
             onThemeSelected = model::updateTheme,
+            launcherIconHidden = model.launcherIconHidden.collectAsStateWithLifecycle().value,
+            onLauncherIconHiddenChanged = model::updateLauncherIconHidden,
             onResetHints = model::resetHints,
 
             // Integration (Tasks, Push and accounts)
@@ -163,7 +165,9 @@ fun AppSettingsScreen(
     onNavAccountsCheck: () -> Unit,
 
     onShowNotificationSettings: () -> Unit,
-    onNavUp: () -> Unit
+    onNavUp: () -> Unit,
+    launcherIconHidden: Boolean = false,
+    onLauncherIconHiddenChanged: (Boolean) -> Unit = {}
 ) {
     val coroutineScope = rememberCoroutineScope()
     val uriHandler = LocalUriHandler.current
@@ -235,6 +239,8 @@ fun AppSettingsScreen(
                 AppSettings_UserInterface(
                     theme = theme,
                     onThemeSelected = onThemeSelected,
+                    launcherIconHidden = launcherIconHidden,
+                    onLauncherIconHiddenChanged = onLauncherIconHiddenChanged,
                     onResetHints = {
                         onResetHints()
                         coroutineScope.launch {
@@ -509,7 +515,9 @@ fun AppSettings_UserInterface(
     theme: Int,
     onThemeSelected: (Int) -> Unit = {},
     onResetHints: () -> Unit = {},
-    onShowNotificationSettings: () -> Unit = {}
+    onShowNotificationSettings: () -> Unit = {},
+    launcherIconHidden: Boolean = false,
+    onLauncherIconHiddenChanged: (Boolean) -> Unit = {}
 ) {
     SettingsHeader(divider = true) {
         Text(stringResource(R.string.app_settings_user_interface))
@@ -544,6 +552,15 @@ fun AppSettings_UserInterface(
             },
             onDismiss = { showThemeDialog = false }
         )
+
+    SwitchSetting(
+        checked = launcherIconHidden,
+        name = stringResource(R.string.app_settings_hide_launcher_icon),
+        summaryOn = stringResource(R.string.app_settings_hide_launcher_icon_on),
+        summaryOff = stringResource(R.string.app_settings_hide_launcher_icon_off)
+    ) { hidden ->
+        onLauncherIconHiddenChanged(hidden)
+    }
 
     Setting(
         name = stringResource(R.string.app_settings_reset_hints),
