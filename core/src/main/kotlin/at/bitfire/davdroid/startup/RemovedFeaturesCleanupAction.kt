@@ -33,8 +33,10 @@ class RemovedFeaturesCleanupAction @Inject constructor(
             androidx.work.WorkManager.getInstance(context).cancelUniqueWork("push-registration")
             if (Build.VERSION.SDK_INT >= 25) {
                 context.getSystemService<ShortcutManager>()?.let { manager ->
-                    manager.removeDynamicShortcuts(listOf("syncAllAccounts"))
-                    manager.disableShortcuts(listOf("syncAllAccounts"))
+                    runCatching {
+                        manager.disableShortcuts(listOf("syncAllAccounts"))
+                        manager.removeDynamicShortcuts(listOf("syncAllAccounts"))
+                    }
                 }
             }
         }

@@ -24,8 +24,6 @@ import at.bitfire.davdroid.accounts.AccountIdIntentSerializer
 import at.bitfire.davdroid.log.DebugDirectory
 import at.bitfire.davdroid.sync.SyncDataType
 import at.bitfire.davdroid.sync.TasksAppManager
-import at.bitfire.synctools.storage.TaskProvider
-import at.techbee.jtx.JtxContract
 import com.google.common.base.Ascii
 import dagger.Lazy
 import dagger.hilt.android.AndroidEntryPoint
@@ -153,20 +151,12 @@ class DebugInfoActivity: AppCompatActivity() {
     /**
      * Builds intent to view the problematic local resource at given Uri.
      *
-     * Note that the TasksOrg app does not support viewing tasks via intent-filter.
      * @see [at.bitfire.davdroid.resource.LocalResource.getViewUri]
      */
     private fun buildViewLocalResourceIntent(uri: Uri): Intent? =
         when (uri.authority) {
             // Support ACTION_VIEW
-            in listOf(
-                CalendarContract.AUTHORITY, // any calendar app
-                JtxContract.JtxICalObject.VIEW_INTENT_HOST // jtx Board for journals, notes, tasks
-            ) -> Intent(Intent.ACTION_VIEW, uri)
-
-            // Need ACTION_EDIT (OpenTasks crashes on using ACTION_VIEW)
-            TaskProvider.ProviderName.OpenTasks.authority // OpenTasks app
-                -> Intent(Intent.ACTION_EDIT, uri)
+            CalendarContract.AUTHORITY -> Intent(Intent.ACTION_VIEW, uri)
 
             // Need CONTENT_ITEM_TYPE to be set
             ContactsContract.AUTHORITY // any contacts app

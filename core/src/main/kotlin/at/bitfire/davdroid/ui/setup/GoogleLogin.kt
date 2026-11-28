@@ -43,7 +43,6 @@ import androidx.core.text.HtmlCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import at.bitfire.davdroid.R
 import at.bitfire.davdroid.ui.ExternalUris
-import at.bitfire.davdroid.ui.ExternalUris.withStatParams
 import at.bitfire.davdroid.ui.UiUtils.toAnnotatedString
 import at.bitfire.davdroid.ui.setup.GoogleLogin.GOOGLE_POLICY_URL
 import java.util.logging.Level
@@ -58,7 +57,7 @@ object GoogleLogin : LoginType {
         get() = ExternalUris.Homepage.baseUrl.buildUpon()
             .appendPath(ExternalUris.Homepage.PATH_TESTED_SERVICES)
             .appendPath("google")
-            .withStatParams(screen = javaClass.name)
+            
             .build()
 
 
@@ -208,7 +207,7 @@ fun GoogleLoginScreen(
 
         val privacyPolicyUrl = ExternalUris.Homepage.baseUrl.buildUpon()
             .appendPath(ExternalUris.Homepage.PATH_PRIVACY)
-            .withStatParams(screen = javaClass.name)
+            
             .build()
         val privacyPolicyNote = HtmlCompat.fromHtml(
             stringResource(

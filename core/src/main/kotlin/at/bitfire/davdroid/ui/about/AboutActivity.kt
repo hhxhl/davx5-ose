@@ -36,7 +36,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import at.bitfire.davdroid.R
 import at.bitfire.davdroid.ui.ExternalUris
-import at.bitfire.davdroid.ui.ExternalUris.withStatParams
 import at.bitfire.davdroid.ui.composable.AppTheme
 import com.mikepenz.aboutlibraries.ui.compose.android.produceLibraries
 import com.mikepenz.aboutlibraries.ui.compose.m3.LibrariesContainer
@@ -81,7 +80,7 @@ class AboutActivity: AppCompatActivity() {
                                     uriHandler.openUri(
                                         ExternalUris.Homepage.baseUrl
                                             .buildUpon()
-                                            .withStatParams(this@AboutActivity, javaClass.simpleName)
+                                            
                                             .build().toString()
                                     )
                                 }) {

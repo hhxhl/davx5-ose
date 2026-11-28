@@ -20,7 +20,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import at.bitfire.davdroid.R
 import at.bitfire.davdroid.ui.ExternalUris
-import at.bitfire.davdroid.ui.ExternalUris.withStatParams
 import at.bitfire.davdroid.ui.composable.IconCard
 
 @Composable
@@ -47,7 +46,7 @@ fun LoginDetailsHelpCard(
                 val manualUrl = ExternalUris.Manual.baseUrl.buildUpon()
                     .appendPath(ExternalUris.Manual.PATH_ACCOUNTS_COLLECTIONS)
                     .fragment(ExternalUris.Manual.FRAGMENT_SERVICE_DISCOVERY)
-                    .withStatParams(context, screen = screenName)
+                    
                     .build()
                 Text(
                     text = AnnotatedString.fromHtml(stringResource(R.string.login_base_url_info, manualUrl)),
@@ -58,7 +57,7 @@ fun LoginDetailsHelpCard(
 
             val testedWithUrl = ExternalUris.Homepage.baseUrl.buildUpon()
                 .appendPath(ExternalUris.Homepage.PATH_TESTED_SERVICES)
-                .withStatParams(context, screen = screenName)
+                
                 .build().toString()
             Text(
                 AnnotatedString.fromHtml(stringResource(R.string.login_see_tested_with, testedWithUrl)),

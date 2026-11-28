@@ -6,7 +6,6 @@ package at.bitfire.davdroid.ui.account
 
 import at.bitfire.davdroid.db.Collection
 import at.bitfire.davdroid.db.Service
-import at.bitfire.davdroid.push.PushRegistrationManager
 import at.bitfire.davdroid.repository.DavCollectionRepository
 import at.bitfire.davdroid.repository.DavServiceRepository
 import at.bitfire.davdroid.sync.worker.SyncWorkerManager
@@ -52,9 +51,6 @@ class CollectionSelectedUseCaseTest {
         accountName = "test@example.com"
     )
 
-    @BindValue
-    @RelaxedMockK
-    lateinit var pushRegistrationManager: PushRegistrationManager
 
     @Inject
     lateinit var serviceRepository: DavServiceRepository
@@ -87,7 +83,6 @@ class CollectionSelectedUseCaseTest {
         advanceUntilIdle()
         coVerify {
             syncWorkerManager.enqueueOneTimeAllAuthorities(any())
-            pushRegistrationManager.update(service.id)
         }
     }
 

@@ -9,10 +9,8 @@ import androidx.compose.runtime.Composable
 import at.bitfire.davdroid.permissions.PermissionUtils
 import at.bitfire.davdroid.permissions.PermissionUtils.CALENDAR_PERMISSIONS
 import at.bitfire.davdroid.permissions.PermissionUtils.CONTACT_PERMISSIONS
-import at.bitfire.davdroid.permissions.PermissionUtils.requiredPermissions
 import at.bitfire.davdroid.ui.PermissionsScreen
 import at.bitfire.davdroid.ui.PermissionsViewModel
-import at.bitfire.synctools.storage.TaskProvider
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
@@ -24,10 +22,7 @@ class PermissionsIntroPage @Inject constructor(
 
     override fun getShowPolicy(): ShowPolicy {
         // show PermissionsFragment as intro fragment when no permissions are granted
-        val permissions = CONTACT_PERMISSIONS + CALENDAR_PERMISSIONS +
-                TaskProvider.ProviderName.JtxBoard.requiredPermissions() +
-                TaskProvider.ProviderName.OpenTasks.requiredPermissions() +
-                TaskProvider.ProviderName.TasksOrg.requiredPermissions()
+        val permissions = CONTACT_PERMISSIONS + CALENDAR_PERMISSIONS
         return if (PermissionUtils.haveAnyPermission(context, permissions))
             ShowPolicy.DONT_SHOW
         else

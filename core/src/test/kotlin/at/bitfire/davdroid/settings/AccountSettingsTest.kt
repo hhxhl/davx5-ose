@@ -21,7 +21,6 @@ import at.bitfire.davdroid.settings.AccountSettings.Companion.KEY_SYNC_INTERVAL_
 import at.bitfire.davdroid.settings.AccountSettings.Companion.KEY_SYNC_INTERVAL_TASKS
 import at.bitfire.davdroid.settings.AccountSettings.Companion.KEY_TIME_RANGE_PAST_DAYS
 import at.bitfire.davdroid.settings.AccountSettings.Companion.KEY_WIFI_ONLY
-import at.bitfire.davdroid.settings.AccountSettings.Companion.KEY_WIFI_ONLY_SSIDS
 import at.bitfire.davdroid.sync.AutomaticSyncManager
 import at.bitfire.davdroid.sync.SyncDataType
 import at.bitfire.synctools.util.SensitiveString.Companion.toSensitiveString
@@ -180,39 +179,7 @@ class AccountSettingsTest {
         assertNull(store.getValue(KEY_WIFI_ONLY))
     }
 
-    @Test
-    fun test_getSyncWifiOnlySSIDs() {
-        // WiFi-only sync disabled -> no SSID restriction
-        every { settingsManager.containsKey(KEY_WIFI_ONLY) } returns false
-        assertNull(accountSettings.getSyncWifiOnlySSIDs())
 
-        // WiFi-only sync enabled (locally), but no SSIDs configured
-        store.putValue(KEY_WIFI_ONLY, "1")
-        assertNull(accountSettings.getSyncWifiOnlySSIDs())
-
-        // SSIDs stored locally
-        every { settingsManager.containsKey(KEY_WIFI_ONLY_SSIDS) } returns false
-        store.putValue(KEY_WIFI_ONLY_SSIDS, "ssid1,ssid2")
-        assertEquals(listOf("ssid1", "ssid2"), accountSettings.getSyncWifiOnlySSIDs())
-
-        // SSIDs provided by settings provider take precedence
-        every { settingsManager.containsKey(KEY_WIFI_ONLY_SSIDS) } returns true
-        every { settingsManager.getString(KEY_WIFI_ONLY_SSIDS) } returns "ssid3"
-        assertEquals(listOf("ssid3"), accountSettings.getSyncWifiOnlySSIDs())
-    }
-
-    @Test
-    fun test_setSyncWifiOnlySSIDs() {
-        accountSettings.setSyncWifiOnlySSIDs(listOf("ssid1", "ssid2"))
-        assertEquals("ssid1,ssid2", store.getValue(KEY_WIFI_ONLY_SSIDS))
-
-        // null and empty list both clear the setting
-        accountSettings.setSyncWifiOnlySSIDs(null)
-        assertNull(store.getValue(KEY_WIFI_ONLY_SSIDS))
-
-        accountSettings.setSyncWifiOnlySSIDs(emptyList())
-        assertNull(store.getValue(KEY_WIFI_ONLY_SSIDS))
-    }
 
     @Test
     fun test_getIgnoreVpns() {

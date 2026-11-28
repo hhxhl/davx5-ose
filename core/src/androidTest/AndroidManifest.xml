@@ -17,14 +17,5 @@
     -->
     <uses-sdk tools:overrideLibrary="io.mockk.android,io.mockk.proxy.android" />
 
-    <!-- export WebDAV provider (with test authority) for instrumented tests -->
-    <application>
-        <provider
-            android:name="at.bitfire.davdroid.webdav.DavDocumentsProvider"
-                android:authorities="@string/webdav_authority"
-                android:exported="true"
-            android:grantUriPermissions="true"
-            android:permission="android.permission.MANAGE_DOCUMENTS" />
-    </application>
 
 </manifest>

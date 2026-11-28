@@ -138,7 +138,6 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     implementation(libs.androidx.compose.ui.toolingPreview)
 
-    // Glance Widgets
 
     // Jetpack Room
     implementation(libs.androidx.room.runtime)
@@ -154,7 +153,6 @@ dependencies {
     }
 
     // third-party libs
-    implementation(libs.bundles.coil)
     implementation(libs.conscrypt)
     implementation(libs.dnsjava)
     implementation(libs.guava)

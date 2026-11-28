@@ -91,37 +91,7 @@ class SyncConditionsTest {
     }
 
 
-    @Test
-    fun testCorrectWifiSsid_CorrectWiFiSsid() {
-        every { accountSettings.getSyncWifiOnlySSIDs() } returns listOf("SampleWiFi1","ConnectedWiFi")
 
-        mockkObject(PermissionUtils)
-        every { PermissionUtils.canAccessWifiSsid(any()) } returns true
-
-        val wifiManager = context.getSystemService<WifiManager>()!!
-        mockkObject(wifiManager)
-        every { wifiManager.connectionInfo } returns spyk<WifiInfo>().apply {
-            every { ssid } returns "ConnectedWiFi"
-        }
-
-        assertTrue(conditions.correctWifiSsid())
-    }
-
-    @Test
-    fun testCorrectWifiSsid_WrongWiFiSsid() {
-        every { accountSettings.getSyncWifiOnlySSIDs() } returns listOf("SampleWiFi1","SampleWiFi2")
-
-        mockkObject(PermissionUtils)
-        every { PermissionUtils.canAccessWifiSsid(any()) } returns true
-
-        val wifiManager = context.getSystemService<WifiManager>()!!
-        mockkObject(wifiManager)
-        every { wifiManager.connectionInfo } returns spyk<WifiInfo>().apply {
-            every { ssid } returns "ConnectedWiFi"
-        }
-
-        assertFalse(conditions.correctWifiSsid())
-    }
 
 
     @Test
@@ -256,8 +226,6 @@ class SyncConditionsTest {
             // Wi-Fi is available
             every { conditions.wifiAvailable() } returns true
 
-            // Wi-Fi SSID is correct
-            every { conditions.correctWifiSsid() } returns true
 
             assertTrue(conditions.wifiConditionsMet())
         }
@@ -272,8 +240,6 @@ class SyncConditionsTest {
             // Wi-Fi is not available
             every { conditions.wifiAvailable() } returns false
 
-            // Wi-Fi SSID is correct
-            every { conditions.correctWifiSsid() } returns true
 
             assertFalse(conditions.wifiConditionsMet())
         }

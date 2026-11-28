@@ -25,7 +25,6 @@ assertk = "0.28.1"
 bitfire-cert4android = "5b8f57e778"
 bitfire-dav4jvm = "5.0.0"
 compose-bom = "2026.11.01"
-coil = "3.6.3"
 conscrypt = "2.9.0"
 dnsjava = "3.7.1"
 ezvcard = "0.12.2"
@@ -101,8 +100,6 @@ bitfire-cert4android = { module = "com.github.bitfireat:cert4android", version.r
 bitfire-dav4jvm = { module = "com.github.bitfireAT:dav4jvm", version.ref = "bitfire-dav4jvm" }
 commons-codec = { module = "commons-codec:commons-codec", version.ref = "commons-codec" }
 commons-lang = { module = "org.apache.commons:commons-lang3", version.ref = "commons-lang" }
-coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
-coil-ktor = { module = "io.coil-kt.coil3:coil-network-ktor3", version.ref = "coil" }
 conscrypt = { module = "org.conscrypt:conscrypt-android", version.ref = "conscrypt" }
 conscrypt-openjdk-uber = { module = "org.conscrypt:conscrypt-openjdk-uber", version.ref = "conscrypt" }
 dnsjava = { module = "dnsjava:dnsjava", version.ref = "dnsjava" }
@@ -139,7 +136,6 @@ spotbugs-annotations = { module = "com.github.spotbugs:spotbugs-annotations", ve
 turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
 
 [bundles]
-coil = ["coil-compose", "coil-ktor"]
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "android-agp" }
