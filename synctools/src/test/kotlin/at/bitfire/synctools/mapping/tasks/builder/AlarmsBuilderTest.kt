@@ -37,7 +37,7 @@ class AlarmsBuilderTest {
     private val propertiesUri = Uri.parse("content://org.dmfs.tasks/properties")
     private val taskList = mockk<DmfsTaskList> {
         every { tasksPropertiesUri() } returns propertiesUri
-        every { providerName } returns TaskProvider.ProviderName.OpenTasks
+        every { providerName } returns TaskProvider.ProviderName.Etar
     }
     private val builder = AlarmsBuilder(taskList)
 

@@ -26,27 +26,6 @@ object TaskProvider {
         val permissions: List<String>
     ) {
 
-        JtxBoard(
-            authority = "at.techbee.jtx.provider",
-            packageName = "at.techbee.jtx",
-            minVersionCode = 217020009,
-            minVersionName = "2.17.00",
-            permissions = listOf("at.techbee.jtx.permission.READ", "at.techbee.jtx.permission.WRITE")
-        ),
-        TasksOrg(
-            authority = "org.tasks.opentasks",
-            packageName = "org.tasks",
-            minVersionCode = 100000,
-            minVersionName = "10.0",
-            permissions = listOf("org.tasks.permission.READ_TASKS", "org.tasks.permission.WRITE_TASKS")
-        ),
-        OpenTasks(
-            authority = "org.dmfs.tasks",
-            packageName = "org.dmfs.tasks",
-            minVersionCode = 103,
-            minVersionName = "1.1.8.2",
-            permissions = listOf("org.dmfs.permission.READ_TASKS", "org.dmfs.permission.WRITE_TASKS")
-        ),
         Etar(
             authority = "ws.xsoh.etar.tasks",
             packageName = "ws.xsoh.etar",
@@ -82,7 +61,7 @@ object TaskProvider {
     @MustBeClosed
     fun acquireRecentClient(context: Context, name: ProviderName): ContentProviderClient? =
         try {
-            if (name == ProviderName.Etar && !hasEtarAccess(context))
+            if (!hasEtarAccess(context))
                 throw SecurityException("Etar requires matching signature and task permissions")
             checkVersion(context, name)
             context.contentResolver.acquireContentProviderClient(name.authority)

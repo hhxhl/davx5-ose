@@ -99,8 +99,6 @@ fun CreateCalendarScreen(
         onSetSupportVEVENT = model::setSupportVEVENT,
         supportVTODO = uiState.supportVTODO,
         onSetSupportVTODO = model::setSupportVTODO,
-        supportVJOURNAL = uiState.supportVJOURNAL,
-        onSetSupportVJOURNAL = model::setSupportVJOURNAL,
         homeSets = model.calendarHomeSets.collectAsStateWithLifecycle(emptyList()).value,
         selectedHomeSet = uiState.homeSet,
         onSelectHomeSet = model::setHomeSet,
@@ -127,8 +125,6 @@ fun CreateCalendarScreen(
     onSetSupportVEVENT: (Boolean) -> Unit = {},
     supportVTODO: Boolean = true,
     onSetSupportVTODO: (Boolean) -> Unit = {},
-    supportVJOURNAL: Boolean = true,
-    onSetSupportVJOURNAL: (Boolean) -> Unit = {},
     homeSets: List<HomeSet>,
     selectedHomeSet: HomeSet? = null,
     onSelectHomeSet: (HomeSet) -> Unit = {},
@@ -304,11 +300,6 @@ fun CreateCalendarScreen(
                         label = stringResource(R.string.create_calendar_type_vtodo),
                         value = supportVTODO,
                         onValueChange = onSetSupportVTODO
-                    )
-                    CheckBoxRow(
-                        label = stringResource(R.string.create_calendar_type_vjournal),
-                        value = supportVJOURNAL,
-                        onValueChange = onSetSupportVJOURNAL
                     )
 
                     HomeSetSelection(

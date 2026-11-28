@@ -108,7 +108,6 @@ fun CollectionList_Item(
     addressBook: Boolean = false,
     calendar: Boolean = false,
     todoList: Boolean = false,
-    journal: Boolean = false,
     readOnly: Boolean = false,
     onShowDetails: (() -> Unit)? = null,
     syncControl: @Composable () -> Unit
@@ -155,8 +154,6 @@ fun CollectionList_Item(
                         CollectionList_Item_Chip(Icons.Default.Today, stringResource(R.string.account_calendar))
                     if (todoList)
                         CollectionList_Item_Chip(Icons.Default.Task, stringResource(R.string.account_task_list))
-                    if (journal)
-                        CollectionList_Item_Chip(Icons.AutoMirrored.Default.EventNote, stringResource(R.string.account_journal))
 
                     if (readOnly)
                         CollectionList_Item_Chip(Icons.Default.RemoveCircle, stringResource(R.string.account_read_only))
@@ -179,7 +176,6 @@ fun CollectionsList_Item_Standard(
         addressBook = collection.type == Collection.TYPE_ADDRESSBOOK,
         calendar = collection.supportsVEVENT == true,
         todoList = collection.supportsVTODO == true,
-        journal = collection.supportsVJOURNAL == true,
         readOnly = collection.readOnly(),
         onShowDetails = {
             if (onCollectionDetails != null)
@@ -214,8 +210,7 @@ fun CollectionsList_Item_Standard_Preview() {
                 sync = true,
                 forceReadOnly = true,
                 supportsVEVENT = true,
-                supportsVTODO = true,
-                supportsVJOURNAL = true
+                supportsVTODO = true
             )
         )
     }

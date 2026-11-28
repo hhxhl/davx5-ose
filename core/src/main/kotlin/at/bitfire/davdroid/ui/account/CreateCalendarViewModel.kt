@@ -80,7 +80,6 @@ class CreateCalendarViewModel @AssistedInject constructor(
         val timeZoneId: String? = null,
         val supportVEVENT: Boolean = true,
         val supportVTODO: Boolean = true,
-        val supportVJOURNAL: Boolean = true,
         val homeSet: HomeSet? = null,
         val isCreating: Boolean = false
     ) {
@@ -118,9 +117,6 @@ class CreateCalendarViewModel @AssistedInject constructor(
         uiState = uiState.copy(supportVTODO = supportVTODO)
     }
 
-    fun setSupportVJOURNAL(supportVJOURNAL: Boolean) {
-        uiState = uiState.copy(supportVJOURNAL = supportVJOURNAL)
-    }
 
     fun setHomeSet(homeSet: HomeSet) {
         uiState = uiState.copy(homeSet = homeSet)
@@ -145,7 +141,7 @@ class CreateCalendarViewModel @AssistedInject constructor(
                         timeZoneId = uiState.timeZoneId,
                         supportVEVENT = uiState.supportVEVENT,
                         supportVTODO = uiState.supportVTODO,
-                        supportVJOURNAL = uiState.supportVJOURNAL
+                        supportVJOURNAL = false
                     )
                 }.await()
 

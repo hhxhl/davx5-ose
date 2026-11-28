@@ -32,7 +32,7 @@ class DmfsTaskHandlerTest {
 
     private val handler = DmfsTaskHandler(
         prodId = ProdId(javaClass.simpleName),
-        providerName = TaskProvider.ProviderName.OpenTasks
+        providerName = TaskProvider.ProviderName.Etar
     )
 
     @Test
@@ -91,7 +91,7 @@ class DmfsTaskHandlerTest {
         val result = handler.mapToVToDos(taskAndExceptions)
 
         assertEquals(
-            ProdId("${javaClass.simpleName} (${TaskProvider.ProviderName.OpenTasks.packageName})"),
+            ProdId("${javaClass.simpleName} (${TaskProvider.ProviderName.Etar.packageName})"),
             result.associatedTasks.prodId
         )
     }

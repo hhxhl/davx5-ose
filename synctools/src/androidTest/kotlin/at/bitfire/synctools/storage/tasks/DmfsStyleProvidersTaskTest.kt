@@ -5,14 +5,13 @@
 package at.bitfire.synctools.storage.tasks
 
 import android.content.ContentProviderClient
-import android.os.Build
 import androidx.annotation.CallSuper
 import androidx.test.platform.app.InstrumentationRegistry
 import at.bitfire.synctools.storage.LocalStorageClient
 import at.bitfire.synctools.storage.TaskProvider
 import at.bitfire.synctools.test.GrantPermissionOrSkipRule
 import org.junit.After
-import org.junit.Assert.assertNotNull
+import org.junit.Assume.assumeNotNull
 import org.junit.Before
 import org.junit.Rule
 import org.junit.runner.RunWith
@@ -28,13 +27,7 @@ abstract class DmfsStyleProvidersTaskTest(
     companion object {
         @Parameterized.Parameters(name="{0}")
         @JvmStatic
-        fun taskProviders() = buildList {
-            add(TaskProvider.ProviderName.OpenTasks)
-
-            // tasks.org requires Android 8
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
-                add(TaskProvider.ProviderName.TasksOrg)
-        }
+        fun taskProviders() = listOf(TaskProvider.ProviderName.Etar)
     }
 
     @get:Rule
@@ -47,7 +40,7 @@ abstract class DmfsStyleProvidersTaskTest(
     @CallSuper
     open fun prepare() {
         providerOrNull = TaskProvider.acquireRecentClient(InstrumentationRegistry.getInstrumentation().context, providerName)
-        assertNotNull("$providerName is not installed", providerOrNull != null)
+        assumeNotNull(providerOrNull)
 
         client = LocalStorageClient(providerOrNull!!)
         Logger.getLogger(javaClass.name).fine("Using task provider: $providerName")
