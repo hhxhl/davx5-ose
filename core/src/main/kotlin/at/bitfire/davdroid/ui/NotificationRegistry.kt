@@ -105,7 +105,7 @@ class NotificationRegistry @Inject constructor(
     val CHANNEL_SYNC_IO_ERRORS = "syncIoErrors"
 
     /**
-     * For notifications that request user interaction, for instance to select a push distributor.
+     * For notifications that request user interaction.
      */
     val CHANNEL_USER_INTERACTION = "userInteraction"
 

@@ -48,24 +48,13 @@
     <string name="intro_battery_dont_show">I don\'t need regular sync intervals.*</string>
     <string name="intro_leave_unchecked">* Leave unchecked to be reminded later. Can be reset in app settings / %s.</string>
     <string name="intro_more_info">More information</string>
-    <string name="intro_tasks_jtx">jtx Board</string>
-    <string name="intro_tasks_jtx_info"><![CDATA[Supports sync of Tasks, Journals and Notes.]]></string>
     <string name="intro_tasks_title">Tasks support</string>
-    <string name="intro_tasks_text1">If tasks are supported by your server, they can be synchronized with a supported tasks app:</string>
-    <string name="intro_tasks_opentasks">OpenTasks</string>
-    <string name="intro_tasks_opentasks_info">Doesn\'t seem to be developed anymore – not recommended.</string>
-    <string name="intro_tasks_tasks_org">Tasks.org</string>
-    <string name="intro_tasks_tasks_org_info"><![CDATA[Some features <a href="https://www.davx5.com/faq/tasks/advanced-task-features">are not supported</a>.]]></string>
-    <string name="intro_tasks_no_app_store">No app store available</string>
+    <string name="intro_tasks_text1">Tasks can be synchronized with Etar if supported by your server.</string>
     <string name="intro_tasks_dont_show">I don\'t need tasks support.*</string>
     <string name="intro_backups_title">Backups reminder</string>
     <string name="intro_backups_important">It\'s important to back up your data (including contacts and calendars) regularly to prevent potential data loss.</string>
     <string name="intro_backups_something_wrong">Something can always go wrong, whether on the server, within %s, or in other apps, which for instance might accidentally delete all calendar entries. (The deletions would then be synchronized to the server.)</string>
     <string name="intro_backups_accept">I already have a working backup strategy or I don\'t need one.</string>
-    <string name="intro_open_source_title">Open-source software</string>
-    <string name="intro_open_source_text">We\'re happy that you use %s, which is open-source software. Development, maintenance and support are hard work. Please consider contributing (there are many ways) or a donation. It would be highly appreciated!</string>
-    <string name="intro_open_source_details">How to contribute/donate</string>
-    <string name="intro_open_source_dont_show">Don\'t remind me for</string>
     <plurals name="intro_open_source_dont_show_months">
         <item quantity="one">%d month</item>
         <item quantity="other">%d months</item>
@@ -91,9 +80,6 @@
     <string name="permissions_local_network_title">Local network permission</string>
     <string name="permissions_local_network_status_off">Local network access denied</string>
     <string name="permissions_local_network_status_on">Local network access granted</string>
-    <string name="permissions_jtx_title">jtx Board permissions</string>
-    <string name="permissions_opentasks_title">OpenTasks permissions</string>
-    <string name="permissions_tasksorg_title">Tasks permissions</string>
     <string name="permissions_tasks_status_off">No task sync</string>
     <string name="permissions_tasks_status_on">Task sync possible</string>
     <string name="permissions_autoreset_title">Keep permissions</string>
@@ -104,20 +90,6 @@
     <string name="permissions_app_settings">App settings</string>
 
     <!-- WifiPermissionsActivity -->
-    <string name="wifi_permissions_label">WiFi SSID permissions</string>
-    <string name="wifi_permissions_intro">To be able to access the current WiFi name (SSID), these conditions must be met:</string>
-    <string name="wifi_permissions_location_permission">Precise location permission</string>
-    <string name="wifi_permissions_location_permission_on">Location permission granted</string>
-    <string name="wifi_permissions_location_permission_off">Location permission denied</string>
-    <string name="wifi_permissions_background_location_permission">Background location permission</string>
-    <string name="wifi_permissions_background_location_permission_label">Allow all the time</string>
-    <string name="wifi_permissions_background_location_permission_on">Location permission set to: %s</string>
-    <string name="wifi_permissions_background_location_permission_off">Location permission not set to: %s</string>
-    <string name="wifi_permissions_background_location_disclaimer">%s uses location data (only WiFi SSID) solely to restrict synchronization to a specific WiFi SSID. This will happen even when the synchronization runs in background.</string>
-    <string name="wifi_permissions_background_location_disclaimer2">All location data (only WiFi SSID) are only used locally and are not sent anywhere.</string>
-    <string name="wifi_permissions_location_enabled">Location always enabled</string>
-    <string name="wifi_permissions_location_enabled_on">Location service is enabled</string>
-    <string name="wifi_permissions_location_enabled_off">Location service is disabled</string>
 
     <!-- AboutActivity -->
     <string name="about_translations">Translations</string>
@@ -142,16 +114,10 @@
     <string name="navigation_drawer_beta_feedback">Beta feedback</string>
     <string name="install_browser">Please install a Web browser</string>
     <string name="navigation_drawer_settings">Settings</string>
-    <string name="navigation_drawer_news_updates">News &amp; updates</string>
-    <string name="navigation_drawer_tools">Tools</string>
     <string name="navigation_drawer_external_links">External links</string>
     <string name="navigation_drawer_website">Web site</string>
     <string name="navigation_drawer_manual">Manual</string>
     <string name="navigation_drawer_faq">FAQ</string>
-    <string name="navigation_drawer_managed">For organizations</string>
-    <string name="navigation_drawer_community">Community</string>
-    <string name="navigation_drawer_support_project">Support the project</string>
-    <string name="navigation_drawer_contribute">How to contribute</string>
     <string name="navigation_drawer_privacy_policy">Privacy policy</string>
     <string name="account_list_welcome">Welcome to DAVx⁵!</string>
     <string name="account_list_empty">Connect to your server and keep your calendars and contacts synchronized.</string>
@@ -242,23 +208,7 @@
     <string name="app_settings_integration">Integration</string>
     <string name="app_settings_tasks_provider">Tasks app</string>
     <string name="app_settings_tasks_provider_none">No compatible tasks app found</string>
-    <string name="app_settings_unifiedpush_no_endpoint">No endpoint configured</string>
-    <string name="app_settings_unifiedpush_distributor_fcm">FCM (Google Play)</string>
-    <string name="app_settings_push_enabled_summary">On, %s</string>
-    <string name="app_settings_push_disabled_summary">Off</string>
 
-    <string name="app_settings_push_title">Push</string>
-    <string name="app_settings_push_description">Use Push to have CalDAV/CardDAV/WebDAV servers instantly notify %s of available changes to your data on the server.</string>
-    <string name="app_settings_push_use_push">Use Push</string>
-    <string name="app_settings_push_no_push_services_found"><![CDATA[No Push Services found. Visit <a href=\"%1$s\">%2$s</a> for a list of Distributor Apps.]]></string>
-    <string name="app_settings_push_unified_push_url_text" translatable="false">UnifiedPush.org</string>
-    <string name="app_settings_push_info_text"><![CDATA[Push messages are always encrypted. Learn more about WebDAV-Push from <a href=\"%s\">the manual</a>.]]></string>
-    <string name="app_settings_push_push_services">Push Service</string>
-    <string name="app_settings_push_default_distributor_text">(system default)</string>
-    <string name="app_settings_push_capability_none">None of your sync enabled server collections currently support WebDAV-Push.</string>
-    <string name="app_settings_push_capability_some">Only some of your sync enabled server collections currently support WebDAV-Push.</string>
-    <string name="app_settings_push_select_default_distributor_description">There are multiple UnifiedPush Distributor Apps installed. You can set a system-wide default here, so other UnifiedPush-enabled apps don\'t have to ask which one to use.</string>
-    <string name="app_settings_push_select_default_distributor_action">Set default</string>
 
     <string name="app_settings_experimental_title">Experimental</string>
 
@@ -297,7 +247,6 @@
     <string name="account_read_only">read-only</string>
     <string name="account_calendar">calendar</string>
     <string name="account_contacts">contacts</string>
-    <string name="account_journal">journal</string>
     <string name="account_task_list">tasks</string>
     <string name="account_only_personal">Show only personal</string>
     <string name="account_refresh_collections">Refresh list</string>
@@ -400,12 +349,6 @@
     <string name="settings_sync_wifi_only">Sync over WiFi only</string>
     <string name="settings_sync_wifi_only_on">Synchronization is restricted to WiFi connections</string>
     <string name="settings_sync_wifi_only_off">Connection type is not taken into consideration</string>
-    <string name="settings_sync_wifi_only_ssids">WiFi SSID restriction</string>
-    <string name="settings_sync_wifi_only_ssids_on">Will only sync over %s</string>
-    <string name="settings_sync_wifi_only_ssids_off">All WiFi connections will be used</string>
-    <string name="settings_sync_wifi_only_ssids_message">Comma-separated names (SSIDs) of allowed WiFi networks (leave blank for all)</string>
-    <string name="settings_sync_wifi_only_ssids_permissions_required">WiFi SSID restriction requires further settings</string>
-    <string name="settings_sync_wifi_only_ssids_permissions_action">Manage</string>
     <string name="settings_ignore_vpns">VPN requires underlying Internet</string>
     <string name="settings_ignore_vpns_on">VPN without underlying validated Internet connection is not enough to run synchronization (recommended)</string>
     <string name="settings_ignore_vpns_off">VPN without underlying validated Internet connection is enough to run synchronization</string>
@@ -462,7 +405,6 @@
     <string name="create_calendar_type">Possible calendar entries</string>
     <string name="create_calendar_type_vevent">Events</string>
     <string name="create_calendar_type_vtodo">Tasks</string>
-    <string name="create_calendar_type_vjournal">Notes / journal</string>
     <string name="create_calendar_maybe_not_supported">Calendar creation over CalDAV may not be supported by the server.</string>
     <string name="create_collection_color">Color</string>
     <string name="create_collection_display_name">Title</string>
@@ -518,9 +460,6 @@
         <item quantity="one">Items older than %d day are not synchronized (see account settings).</item>
         <item quantity="other">Items older than %d days are not synchronized (see account settings).</item>
     </plurals>
-    <string name="collection_push_support">Push support</string>
-    <string name="collection_push_web_push">Server advertises Push support</string>
-    <string name="collection_push_subscribed_at">Subscribed at %1$s, expires at %2$s</string>
     <string name="collection_url">Address (URL)</string>
 
     <!-- debugging and DebugInfoActivity -->
@@ -577,31 +516,6 @@
 
     <!-- WebDAV accounts -->
     <!-- Test-only placeholder; always overridden by resValue in the app module (e.g. app-ose). -->
-    <string name="webdav_authority" translatable="false">core.test.provider.webdav</string>
-    <string name="webdav_mounts_title">WebDAV mounts</string>
-    <string name="webdav_mounts_quota_used_available">Quota used: %1$s / available: %2$s</string>
-    <string name="webdav_mounts_share_content">Share content</string>
-    <string name="webdav_mounts_unmount">Unmount</string>
-    <string name="webdav_add_mount_title">Add WebDAV mount</string>
-    <string name="webdav_mounts_empty">Directly access your cloud files by adding a WebDAV mount!</string>
-    <string name="webdav_add_mount_empty_more_info"><![CDATA[See the manual for <a href="%1$s">how WebDAV mounts work</a>.]]></string>
-    <string name="webdav_add_mount_display_name">Display name</string>
-    <string name="webdav_add_mount_url">WebDAV URL</string>
-    <string name="webdav_add_mount_url_invalid">Invalid URL</string>
-    <string name="webdav_add_mount_mountpoint_displayname">Mount point and display name</string>
-    <string name="webdav_add_mount_authentication">Authentication</string>
-    <string name="webdav_add_mount_username">User name</string>
-    <string name="webdav_add_mount_password">Password</string>
-    <string name="webdav_add_mount_username_optional">User name (optional)</string>
-    <string name="webdav_add_mount_password_optional">Password (optional)</string>
-    <string name="webdav_add_mount_add">Add mount</string>
-    <string name="webdav_add_mount_no_support">No WebDAV service at this URL</string>
-    <string name="webdav_remove_mount_title">Remove mount point</string>
-    <string name="webdav_remove_mount_text">Connection details will be lost, but no files will be deleted.</string>
-    <string name="webdav_notification_access">Accessing WebDAV file</string>
-    <string name="webdav_notification_download">Downloading WebDAV file</string>
-    <string name="webdav_notification_upload">Uploading WebDAV file</string>
-    <string name="webdav_provider_root_title">WebDAV mount</string>
 
     <!-- sync -->
     <string name="sync_error_permissions">DAVx⁵ permissions</string>
@@ -620,19 +534,10 @@
     <string name="sync_invalid_event">Received invalid event from server</string>
     <string name="sync_invalid_task">Received invalid task from server</string>
     <string name="sync_invalid_resources_ignoring">Ignoring one or more invalid resources</string>
-    <string name="sync_notification_pending_push_title">Sync pending</string>
-    <string name="sync_notification_pending_push_message">Remote data have changed</string>
 
     <!-- push -->
-    <string name="push_distributor_selection_required_title">Distributor selection required</string>
-    <string name="push_distributor_selection_required_message">A default UnifiedPush distributor could not be resolved. Tap to select one.</string>
 
     <!-- widgets -->
-    <string name="widget_sync_all">Sync all</string>
-    <string name="widget_sync_all_accounts">Sync all accounts</string>
-    <string name="widget_labeled_sync_label">Labeled Sync Button</string>
-    <string name="widget_icon_sync_label">Icon Sync Button</string>
-    <string name="widget_sync_description">Tap to run synchronization manually.</string>
 
     <!-- cert4android -->
 

@@ -36,16 +36,16 @@ class TasksViewModel @Inject constructor(
          * If this setting is true or null/not set, the notice shall be shown. Only if this
          * setting is false, the notice shall not be shown.
          */
-        const val HINT_OPENTASKS_NOT_INSTALLED = "hint_OpenTasksNotInstalled"
+        const val HINT_ETAR_NOT_AVAILABLE = "hint_EtarNotAvailable"
 
     }
 
-    val showAgain = settings.getBooleanFlow(HINT_OPENTASKS_NOT_INSTALLED, true)
+    val showAgain = settings.getBooleanFlow(HINT_ETAR_NOT_AVAILABLE, true)
     fun setShowAgain(showAgain: Boolean) {
         if (showAgain)
-            settings.remove(HINT_OPENTASKS_NOT_INSTALLED)
+            settings.remove(HINT_ETAR_NOT_AVAILABLE)
         else
-            settings.putBoolean(HINT_OPENTASKS_NOT_INSTALLED, false)
+            settings.putBoolean(HINT_ETAR_NOT_AVAILABLE, false)
     }
 
 

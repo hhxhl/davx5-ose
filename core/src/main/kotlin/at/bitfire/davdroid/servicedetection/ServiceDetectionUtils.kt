@@ -48,8 +48,9 @@ object ServiceDetectionUtils {
      */
     fun isUsableCollection(service: Service, collection: Collection) =
         (service.type == Service.TYPE_CARDDAV && collection.type == Collection.TYPE_ADDRESSBOOK) ||
-                (service.type == Service.TYPE_CALDAV && collection.type == Collection.TYPE_CALENDAR &&
-                        (collection.supportsVEVENT != false || collection.supportsVTODO != false)) ||
+                (service.type == Service.TYPE_CALDAV && (collection.type == Collection.TYPE_WEBCAL ||
+                        (collection.type == Collection.TYPE_CALENDAR &&
+                                (collection.supportsVEVENT != false || collection.supportsVTODO != false)))) ||
                 (collection.type == Collection.TYPE_WEBCAL && collection.source != null)
 
 }

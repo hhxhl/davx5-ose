@@ -113,7 +113,7 @@ class AppSettingsViewModel @Inject constructor(
     fun resetHints() = viewModelScope.launch(ioDispatcher) {
         settings.remove(BackupsPage.Model.SETTING_BACKUPS_ACCEPTED)
         settings.remove(BatteryOptimizationsPageViewModel.HINT_BATTERY_OPTIMIZATIONS)
-        settings.remove(TasksViewModel.HINT_OPENTASKS_NOT_INSTALLED)
+        settings.remove(TasksViewModel.HINT_ETAR_NOT_AVAILABLE)
     }
 
 

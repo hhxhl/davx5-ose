@@ -17,7 +17,7 @@ class TasksIntroPage @Inject constructor(
 ): IntroPage() {
 
     override fun getShowPolicy(): ShowPolicy {
-        return if (tasksAppManager.currentProvider() != null || settingsManager.getBooleanOrNull(TasksViewModel.HINT_OPENTASKS_NOT_INSTALLED) == false)
+        return if (tasksAppManager.currentProvider() != null || settingsManager.getBooleanOrNull(TasksViewModel.HINT_ETAR_NOT_AVAILABLE) == false)
                 ShowPolicy.DONT_SHOW
             else
                 ShowPolicy.SHOW_ALWAYS
