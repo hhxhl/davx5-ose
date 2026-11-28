@@ -80,72 +80,19 @@ fun TasksScreen(onNavUp: () -> Unit) {
 fun TasksCard(
     model: TasksViewModel = viewModel()
 ) {
-    val context = LocalContext.current
-    val coroutineScope = rememberCoroutineScope()
-    val snackbarHostState = remember { SnackbarHostState() }
-
-    val currentProvider by model.currentProvider.collectAsStateWithLifecycle(null)
-
-    val jtxInstalled = model.jtxInstalled
-    val jtxSelected by model.jtxSelected.collectAsStateWithLifecycle(false)
-
-    val tasksOrgInstalled = model.tasksOrgInstalled
-    val tasksOrgSelected by model.tasksOrgSelected.collectAsStateWithLifecycle(false)
-
-    val openTasksInstalled = model.openTasksInstalled
-    val openTasksSelected by model.openTasksSelected.collectAsStateWithLifecycle(false)
-
-    val etarSelected by model.etarSelected.collectAsStateWithLifecycle(false)
-
     val showAgain by model.showAgain.collectAsStateWithLifecycle(true)
-
     TasksCard(
-        jtxSelected = jtxSelected,
-        jtxInstalled = jtxInstalled,
-        tasksOrgSelected = tasksOrgSelected,
-        tasksOrgInstalled = tasksOrgInstalled,
-        openTasksSelected = openTasksSelected,
-        openTasksInstalled = openTasksInstalled,
-        etarSelected = etarSelected,
         etarInstalled = model.etarInstalled,
         etarAccessible = model.etarAccessible,
         showAgain = showAgain,
-        onSetShowAgain = model::setShowAgain,
-        onProviderSelected = { provider ->
-            if (currentProvider != provider)
-                model.selectProvider(provider)
-        },
-        installApp = { packageName ->
-            val uri = ("market://details?id=$packageName&referrer=" +
-                    Uri.encode("utm_source=" + context.packageName)).toUri()
-            val intent = Intent(Intent.ACTION_VIEW, uri)
-            if (intent.resolveActivity(context.packageManager) != null)
-                context.startActivity(intent)
-            else
-                coroutineScope.launch {
-                    @SuppressLint("LocalContextGetResourceValueCall")
-                    snackbarHostState.showSnackbar(
-                        message = context.getString(R.string.intro_tasks_no_app_store),
-                        duration = SnackbarDuration.Long
-                    )
-                }
-        }
+        onSetShowAgain = model::setShowAgain
     )
 }
 
 @Composable
 fun TasksCard(
-    jtxSelected: Boolean,
-    jtxInstalled: Boolean,
-    tasksOrgSelected: Boolean,
-    tasksOrgInstalled: Boolean,
-    openTasksSelected: Boolean,
-    openTasksInstalled: Boolean,
-    etarSelected: Boolean = false,
     etarInstalled: Boolean = false,
     etarAccessible: Boolean = false,
-    onProviderSelected: (TaskProvider.ProviderName) -> Unit = {},
-    installApp: (String) -> Unit = {},
     showAgain: Boolean,
     onSetShowAgain: (Boolean) -> Unit = {}
 ) {
@@ -161,73 +108,11 @@ fun TasksCard(
             message = stringResource(R.string.intro_tasks_text1),
             modifier = Modifier.padding(8.dp)
         ) {
-            RadioWithSwitch(
-                title = stringResource(R.string.intro_tasks_jtx),
-                summary = {
-                    Text(stringResource(R.string.intro_tasks_jtx_info))
-                },
-                isSelected = jtxSelected,
-                isToggled = jtxInstalled,
-                enabled = jtxInstalled,
-                onSelected = { onProviderSelected(TaskProvider.ProviderName.JtxBoard) },
-                onToggled = { toggled ->
-                    if (toggled) installApp(TaskProvider.ProviderName.JtxBoard.packageName)
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 8.dp)
-            )
-
-            RadioWithSwitch(
-                title = stringResource(R.string.intro_tasks_tasks_org),
-                summary = {
-                    val summary = HtmlCompat.fromHtml(
-                        stringResource(R.string.intro_tasks_tasks_org_info),
-                        HtmlCompat.FROM_HTML_MODE_COMPACT
-                    ).toAnnotatedString()
-                    Text(summary)
-                },
-                isSelected = tasksOrgSelected,
-                isToggled = tasksOrgInstalled,
-                enabled = tasksOrgInstalled,
-                onSelected = { onProviderSelected(TaskProvider.ProviderName.TasksOrg) },
-                onToggled = { toggled ->
-                    if (toggled) installApp(TaskProvider.ProviderName.TasksOrg.packageName)
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 12.dp)
-            )
-
-            RadioWithSwitch(
-                title = stringResource(R.string.intro_tasks_opentasks),
-                summary = {
-                    Text(stringResource(R.string.intro_tasks_opentasks_info))
-                },
-                isSelected = openTasksSelected,
-                isToggled = openTasksInstalled,
-                enabled = openTasksInstalled,
-                onSelected = { onProviderSelected(TaskProvider.ProviderName.OpenTasks) },
-                onToggled = { toggled ->
-                    if (toggled) installApp(TaskProvider.ProviderName.OpenTasks.packageName)
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 12.dp)
-            )
-
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth().padding(top = 12.dp)
             ) {
-                RadioButton(
-                    selected = etarSelected,
-                    enabled = etarAccessible,
-                    onClick = { onProviderSelected(TaskProvider.ProviderName.Etar) }
-                )
-                Column(Modifier.weight(1f).clickable(enabled = etarAccessible) {
-                    onProviderSelected(TaskProvider.ProviderName.Etar)
-                }) {
+                Column(Modifier.weight(1f)) {
                     Text(stringResource(R.string.intro_tasks_etar), style = MaterialTheme.typography.bodyLarge)
                     Text(stringResource(when {
                         !etarInstalled -> R.string.intro_tasks_etar_missing
@@ -275,12 +160,8 @@ fun TasksCard(
 fun TasksCard_Preview() {
     AppTheme {
         TasksCard(
-            jtxSelected = true,
-            jtxInstalled = true,
-            tasksOrgSelected = false,
-            tasksOrgInstalled = false,
-            openTasksSelected = false,
-            openTasksInstalled = false,
+            etarInstalled = true,
+            etarAccessible = true,
             showAgain = true
         )
     }

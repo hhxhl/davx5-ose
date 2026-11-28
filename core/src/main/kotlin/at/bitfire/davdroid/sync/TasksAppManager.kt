@@ -18,7 +18,6 @@ import at.bitfire.davdroid.permissions.PermissionUtils
 import at.bitfire.davdroid.permissions.PermissionUtils.requiredPermissions
 import at.bitfire.davdroid.repository.AccountRepository
 import at.bitfire.davdroid.resource.local.LocalDataStore
-import at.bitfire.davdroid.resource.local.LocalJtxCollectionStore
 import at.bitfire.davdroid.resource.local.LocalTaskListStore
 import at.bitfire.davdroid.settings.Settings
 import at.bitfire.davdroid.settings.SettingsManager
@@ -43,7 +42,6 @@ class TasksAppManager @Inject constructor(
     private val notificationRegistry: Lazy<NotificationRegistry>,
     private val settingsManager: SettingsManager,
     private val localTaskListStoreFactory: LocalTaskListStore.Factory,
-    private val localJtxCollectionStore: Lazy<LocalJtxCollectionStore>,
 ) {
 
     /**
@@ -71,10 +69,7 @@ class TasksAppManager @Inject constructor(
      * Converts an authority to a [ProviderName], if the authority is known and the provider is installed.
      */
     private fun authorityToProviderName(authority: String): ProviderName? =
-        ProviderName.entries
-            .firstOrNull { it.authority == authority }
-            .takeIf { context.packageManager.resolveContentProvider(authority, 0) != null }
-            ?.takeIf { it != ProviderName.Etar || TaskProvider.hasEtarAccess(context) }
+        ProviderName.Etar.takeIf { it.authority == authority && TaskProvider.hasEtarAccess(context) }
 
 
     /**
@@ -82,7 +77,7 @@ class TasksAppManager @Inject constructor(
      */
     @WorkerThread
     fun selectProvider(selectedProvider: ProviderName?) {
-        if (selectedProvider == ProviderName.Etar && !TaskProvider.hasEtarAccess(context)) {
+        if (selectedProvider != null && (selectedProvider != ProviderName.Etar || !TaskProvider.hasEtarAccess(context))) {
             logger.warning("Etar task access requires matching signing certificates and task permissions")
             return
         }
@@ -146,10 +141,7 @@ class TasksAppManager @Inject constructor(
 
     fun getDataStore(): LocalDataStore<*>? {
         val provider = currentProvider() ?: return null
-        return when (provider) {
-            ProviderName.TasksOrg, ProviderName.OpenTasks, ProviderName.Etar -> localTaskListStoreFactory.create(provider)
-            ProviderName.JtxBoard -> localJtxCollectionStore.get()
-        }
+        return localTaskListStoreFactory.create(provider)
     }
 
 }

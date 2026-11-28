@@ -35,7 +35,7 @@ enum class SyncDataType {
         when (this) {
             CONTACTS -> listOf(ContactsContract.AUTHORITY)
             EVENTS -> listOf(CalendarContract.AUTHORITY)
-            TASKS -> TaskProvider.ProviderName.entries.map { it.authority }
+            TASKS -> listOf(TaskProvider.ProviderName.Etar.authority)
         }
 
     /**
@@ -65,9 +65,6 @@ enum class SyncDataType {
                     CONTACTS
                 CalendarContract.AUTHORITY ->
                     EVENTS
-                TaskProvider.ProviderName.JtxBoard.authority,
-                TaskProvider.ProviderName.TasksOrg.authority,
-                TaskProvider.ProviderName.OpenTasks.authority,
                 TaskProvider.ProviderName.Etar.authority ->
                     TASKS
                 else -> throw IllegalArgumentException("Unknown authority: $authority")

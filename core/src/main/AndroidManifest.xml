@@ -186,39 +186,6 @@
                 android:resource="@xml/sync_calendars"/>
         </service>
         <service
-            android:name=".sync.adapter.JtxSyncAdapterService"
-            android:exported="true"
-            tools:ignore="ExportedService">
-            <intent-filter>
-                <action android:name="android.content.SyncAdapter"/>
-            </intent-filter>
-            <meta-data
-                android:name="android.content.SyncAdapter"
-                android:resource="@xml/sync_notes"/>
-        </service>
-        <service
-            android:name=".sync.adapter.OpenTasksSyncAdapterService"
-            android:exported="true"
-            tools:ignore="ExportedService">
-            <intent-filter>
-                <action android:name="android.content.SyncAdapter"/>
-            </intent-filter>
-            <meta-data
-                android:name="android.content.SyncAdapter"
-                android:resource="@xml/sync_opentasks"/>
-        </service>
-        <service
-            android:name=".sync.adapter.TasksOrgSyncAdapterService"
-            android:exported="true"
-            tools:ignore="ExportedService">
-            <intent-filter>
-                <action android:name="android.content.SyncAdapter"/>
-            </intent-filter>
-            <meta-data
-                android:name="android.content.SyncAdapter"
-                android:resource="@xml/sync_tasks_org"/>
-        </service>
-        <service
             android:name=".sync.adapter.EtarSyncAdapterService"
             android:exported="true"
             tools:ignore="ExportedService">
@@ -306,9 +273,6 @@
         <provider android:authorities="com.android.contacts"/>
 
         <!-- task providers -->
-        <package android:name="at.techbee.jtx" />
-        <package android:name="org.dmfs.tasks" />
-        <package android:name="org.tasks" />
         <package android:name="ws.xsoh.etar" />
 
         <!-- ICSx5 for Webcal feeds -->

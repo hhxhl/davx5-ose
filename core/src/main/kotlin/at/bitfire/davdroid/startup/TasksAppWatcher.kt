@@ -53,12 +53,8 @@ class TasksAppWatcher @Inject constructor(
         logger.info("App launched or package (un)installed; current tasks provider = $currentProvider")
 
         if (currentProvider == null) {
-            // Iterate through all supported providers and select one, if available.
-            val newProvider = TaskProvider.ProviderName.entries
-                .firstOrNull { provider ->
-                    context.packageManager.resolveContentProvider(provider.authority, 0) != null &&
-                        (provider != TaskProvider.ProviderName.Etar || TaskProvider.hasEtarAccess(context))
-                }
+            // Etar is the only supported task app. Signature access is mandatory.
+            val newProvider = TaskProvider.ProviderName.Etar.takeIf { TaskProvider.hasEtarAccess(context) }
 
             // Select provider or clear setting and sync if now provider available
             logger.info("Selecting new tasks provider: $newProvider")

@@ -23,7 +23,6 @@ import at.bitfire.davdroid.repository.AccountRepository
 import at.bitfire.davdroid.settings.AccountSettingsFactory
 import at.bitfire.davdroid.sync.AddressBookSyncer
 import at.bitfire.davdroid.sync.CalendarSyncer
-import at.bitfire.davdroid.sync.JtxSyncer
 import at.bitfire.davdroid.sync.ResyncType
 import at.bitfire.davdroid.sync.SyncConditions
 import at.bitfire.davdroid.sync.SyncDataType
@@ -102,9 +101,6 @@ abstract class BaseSyncWorker(
 
     @Inject
     lateinit var calendarSyncer: CalendarSyncer.Factory
-
-    @Inject
-    lateinit var jtxSyncer: JtxSyncer.Factory
 
     @Inject
     lateinit var logger: Logger
@@ -234,10 +230,6 @@ abstract class BaseSyncWorker(
                 calendarSyncer.create(accountId, resyncType, syncResult, settings)
             SyncDataType.TASKS -> {
                 when (val currentProvider = tasksAppManager.get().currentProvider()) {
-                    TaskProvider.ProviderName.JtxBoard ->
-                        jtxSyncer.create(accountId, resyncType, syncResult, settings)
-                    TaskProvider.ProviderName.OpenTasks,
-                    TaskProvider.ProviderName.TasksOrg,
                     TaskProvider.ProviderName.Etar ->
                         taskSyncer.create(accountId, currentProvider, resyncType, syncResult, settings)
                     else -> {

@@ -82,6 +82,8 @@ object TaskProvider {
     @MustBeClosed
     fun acquireRecentClient(context: Context, name: ProviderName): ContentProviderClient? =
         try {
+            if (name == ProviderName.Etar && !hasEtarAccess(context))
+                throw SecurityException("Etar requires matching signature and task permissions")
             checkVersion(context, name)
             context.contentResolver.acquireContentProviderClient(name.authority)
         } catch (e: SecurityException) {

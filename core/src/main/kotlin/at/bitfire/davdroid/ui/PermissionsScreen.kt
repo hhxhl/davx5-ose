@@ -113,9 +113,6 @@ fun PermissionsScreen(
                 }
             }
         },
-        openTasksAvailable = model.openTasksAvailable,
-        tasksOrgAvailable = model.tasksOrgAvailable,
-        jtxAvailable = model.jtxAvailable,
         etarAvailable = model.etarAvailable,
         etarAccessible = model.etarAccessible,
         modifier = modifier
@@ -127,9 +124,6 @@ fun PermissionsScreen(
 fun PermissionsScreen(
     keepPermissions: Boolean?,
     onKeepPermissionsRequested: () -> Unit,
-    openTasksAvailable: Boolean?,
-    tasksOrgAvailable: Boolean?,
-    jtxAvailable: Boolean?,
     modifier: Modifier = Modifier,
     etarAvailable: Boolean = false,
     etarAccessible: Boolean = false
@@ -164,12 +158,6 @@ fun PermissionsScreen(
             allPermissions.addAll(PermissionUtils.CALENDAR_PERMISSIONS)
             allPermissions.addAll(PermissionUtils.POST_NOTIFICATIONS_PERMISSIONS)
             allPermissions.addAll(PermissionUtils.ACCESS_LOCAL_NETWORK_PERMISSIONS)
-            if (openTasksAvailable == true)
-                allPermissions.addAll(TaskProvider.ProviderName.OpenTasks.requiredPermissions())
-            if (tasksOrgAvailable == true)
-                allPermissions.addAll(TaskProvider.ProviderName.TasksOrg.requiredPermissions())
-            if (jtxAvailable == true)
-                allPermissions.addAll(TaskProvider.ProviderName.JtxBoard.requiredPermissions())
             PermissionSwitchRow(
                 text = stringResource(R.string.permissions_all_title),
                 permissions = allPermissions,
@@ -212,30 +200,6 @@ fun PermissionsScreen(
                     modifier = Modifier.padding(vertical = 4.dp)
                 )
 
-            if (jtxAvailable == true)
-                PermissionSwitchRow(
-                    text = stringResource(R.string.permissions_jtx_title),
-                    summaryWhenGranted = stringResource(R.string.permissions_tasks_status_on),
-                    summaryWhenNotGranted = stringResource(R.string.permissions_tasks_status_off),
-                    permissions = TaskProvider.ProviderName.JtxBoard.requiredPermissions(),
-                    modifier = Modifier.padding(vertical = 4.dp)
-                )
-            if (openTasksAvailable == true)
-                PermissionSwitchRow(
-                    text = stringResource(R.string.permissions_opentasks_title),
-                    summaryWhenGranted = stringResource(R.string.permissions_tasks_status_on),
-                    summaryWhenNotGranted = stringResource(R.string.permissions_tasks_status_off),
-                    permissions = TaskProvider.ProviderName.OpenTasks.requiredPermissions(),
-                    modifier = Modifier.padding(vertical = 4.dp)
-                )
-            if (tasksOrgAvailable == true)
-                PermissionSwitchRow(
-                    text = stringResource(R.string.permissions_tasksorg_title),
-                    summaryWhenGranted = stringResource(R.string.permissions_tasks_status_on),
-                    summaryWhenNotGranted = stringResource(R.string.permissions_tasks_status_off),
-                    permissions = TaskProvider.ProviderName.TasksOrg.requiredPermissions(),
-                    modifier = Modifier.padding(vertical = 4.dp)
-                )
 
             // Signature permissions cannot be requested by a runtime permission switch.
             if (etarAvailable) {
@@ -268,10 +232,7 @@ fun PermissionsCard_Preview() {
     AppTheme {
         PermissionsScreen(
             keepPermissions = true,
-            onKeepPermissionsRequested = {},
-            openTasksAvailable = true,
-            tasksOrgAvailable = true,
-            jtxAvailable = true
+            onKeepPermissionsRequested = {}
         )
     }
 }

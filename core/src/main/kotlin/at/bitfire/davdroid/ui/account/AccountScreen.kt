@@ -752,7 +752,7 @@ fun AccountScreen_Preview() {
         canCreateCalendar = true,
         calDavProgress = AccountProgress.Pending,
         calendars = null,
-        currentTasksProvider = TaskProvider.ProviderName.JtxBoard,
+        currentTasksProvider = TaskProvider.ProviderName.Etar,
         hasWebcal = true,
         subscriptions = null
     )

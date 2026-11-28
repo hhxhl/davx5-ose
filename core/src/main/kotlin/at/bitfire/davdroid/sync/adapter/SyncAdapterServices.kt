@@ -36,7 +36,4 @@ abstract class SyncAdapterService: Service() {
 // exported sync adapter services; we need a separate class for each authority
 class CalendarsSyncAdapterService: SyncAdapterService()
 class ContactsSyncAdapterService: SyncAdapterService()
-class JtxSyncAdapterService: SyncAdapterService()
-class OpenTasksSyncAdapterService: SyncAdapterService()
-class TasksOrgSyncAdapterService: SyncAdapterService()
 class EtarSyncAdapterService: SyncAdapterService()

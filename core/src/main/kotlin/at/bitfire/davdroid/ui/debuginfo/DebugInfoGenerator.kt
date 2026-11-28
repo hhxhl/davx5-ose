@@ -47,7 +47,6 @@ import at.bitfire.davdroid.sync.worker.BaseSyncWorker
 import at.bitfire.davdroid.util.TextTable
 import at.bitfire.synctools.storage.TaskProvider
 import at.bitfire.synctools.storage.contacts.AndroidAddressBook
-import at.techbee.jtx.JtxContract
 import dagger.hilt.android.qualifiers.ApplicationContext
 import org.dmfs.tasks.contract.TaskContract
 import java.io.PrintWriter
@@ -64,7 +63,6 @@ import javax.inject.Inject
 import kotlin.use
 import at.bitfire.synctools.storage.calendar.EventsContract.asSyncAdapter as asCalendarSyncAdapter
 import at.bitfire.synctools.storage.contacts.AddressContract.asSyncAdapter as asContactsSyncAdapter
-import at.techbee.jtx.JtxContract.asSyncAdapter as asJtxSyncAdapter
 
 @WorkerThread
 class DebugInfoGenerator @Inject constructor(
@@ -147,9 +145,6 @@ class DebugInfoGenerator @Inject constructor(
 
             val packageNames = mutableSetOf(      // we always want info about these packages:
                 context.packageName,
-                TaskProvider.ProviderName.JtxBoard.packageName,     // jtx Board
-                TaskProvider.ProviderName.OpenTasks.packageName,    // OpenTasks
-                TaskProvider.ProviderName.TasksOrg.packageName,     // tasks.org
                 TaskProvider.ProviderName.Etar.packageName          // Etar
             )
             // ... and info about contact and calendar provider
@@ -159,8 +154,7 @@ class DebugInfoGenerator @Inject constructor(
             val dataUris = arrayOf(
                 ContactsContract.Contacts.CONTENT_URI,
                 CalendarContract.Events.CONTENT_URI,
-                TaskContract.Tasks.getContentUri(TaskProvider.ProviderName.OpenTasks.authority),
-                TaskContract.Tasks.getContentUri(TaskProvider.ProviderName.TasksOrg.authority)
+                TaskContract.Tasks.getContentUri(TaskProvider.ProviderName.Etar.authority)
             )
             for (uri in dataUris) {
                 val viewIntent = Intent(Intent.ACTION_VIEW, ContentUris.withAppendedId(uri, /* some random ID */ 1))
@@ -636,11 +630,6 @@ class DebugInfoGenerator @Inject constructor(
 
             internal fun caldavAccount(account: Account) = listOf(
                 AccountDumpInfo(account, CalendarContract.AUTHORITY, CalendarContract.Events.CONTENT_URI.asCalendarSyncAdapter(account), "event(s)"),
-                AccountDumpInfo(account, TaskProvider.ProviderName.JtxBoard.authority, JtxContract.JtxICalObject.CONTENT_URI.asJtxSyncAdapter(account), "jtx Board ICalObject(s)"),
-                AccountDumpInfo(account, TaskProvider.ProviderName.OpenTasks.authority, TaskContract.Tasks.getContentUri(
-                    TaskProvider.ProviderName.OpenTasks.authority).asCalendarSyncAdapter(account), "OpenTasks task(s)"),
-                AccountDumpInfo(account, TaskProvider.ProviderName.TasksOrg.authority, TaskContract.Tasks.getContentUri(
-                    TaskProvider.ProviderName.TasksOrg.authority).asCalendarSyncAdapter(account), "tasks.org task(s)"),
                 AccountDumpInfo(account, TaskProvider.ProviderName.Etar.authority, TaskContract.Tasks.getContentUri(
                     TaskProvider.ProviderName.Etar.authority).asCalendarSyncAdapter(account), "Etar task(s)"),
                 AccountDumpInfo(account, ContactsContract.AUTHORITY, ContactsContract.RawContacts.CONTENT_URI.asContactsSyncAdapter(account), "wrongly assigned raw contact(s)")
