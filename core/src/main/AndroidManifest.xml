@@ -152,14 +152,6 @@
             android:name=".ui.account.WifiPermissionsActivity"
             android:parentActivityName=".ui.account.AccountSettingsActivity" />
 
-        <activity
-            android:name=".ui.webdav.WebdavMountsActivity"
-            android:exported="true"
-            android:parentActivityName=".ui.AccountsActivity" />
-        <activity
-            android:name=".ui.webdav.AddWebdavMountActivity"
-            android:parentActivityName=".ui.webdav.WebdavMountsActivity"
-            android:windowSoftInputMode="adjustResize" />
 
         <!-- account type "DAVx⁵" -->
         <service
