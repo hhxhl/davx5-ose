@@ -77,7 +77,6 @@ internal class DbAccountRepository @Inject constructor(
         credentials: Credentials?,
         config: DavResourceFinder.Configuration,
         groupMethod: GroupMethod,
-        preconfigurationUrl: String?,
     ): AccountId? {
         // create the account into the database
         val accountIdNumber = try {
@@ -103,7 +102,7 @@ internal class DbAccountRepository @Inject constructor(
         // insert the initial account settings into the database
         val accountSettings = withContext(ioDispatcher) {
             accountSettingsFactory.create(accountId).also {
-                it.putInitialSettings(credentials, preconfigurationUrl)
+                it.putInitialSettings(credentials)
             }
         }
 

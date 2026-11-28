@@ -138,7 +138,6 @@ class AccountRepository @Inject internal constructor(
         credentials: Credentials?,
         config: DavResourceFinder.Configuration,
         groupMethod: GroupMethod,
-        preconfigurationUrl: String?,
     ): AccountId? {
         if (exists(accountName)) {
             logger.log(Level.WARNING, "Account with name $accountName already exists")
@@ -146,10 +145,10 @@ class AccountRepository @Inject internal constructor(
         }
 
         return if (featureFlagsProvider.getFeatureFlag(FeatureFlags.NewAccountSystem).isEnabled) {
-            dbAccountRepository.create(accountName, credentials, config, groupMethod, preconfigurationUrl)
+            dbAccountRepository.create(accountName, credentials, config, groupMethod)
         } else {
             withContext(ioDispatcher) {
-                legacyAccountRepository.createBlocking(accountName, credentials, config, groupMethod, preconfigurationUrl)
+                legacyAccountRepository.createBlocking(accountName, credentials, config, groupMethod)
             }
         }
     }

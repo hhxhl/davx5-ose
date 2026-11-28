@@ -25,7 +25,7 @@ object TestAccount {
         val accountType = targetContext.getString(R.string.account_type)
         val account = Account(accountName, accountType)
 
-        val initialData = AccountSettings.initialUserData(null, null).toMutableMap()
+        val initialData = AccountSettings.initialUserData(null).toMutableMap()
         // overwrite settings version
         initialData[AccountSettings.KEY_SETTINGS_VERSION] = version.toString()
 

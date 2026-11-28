@@ -434,8 +434,7 @@ class LoginScreenViewModel @AssistedInject constructor(
                 accountDetailsUiState.value.accountName,
                 loginInfo.credentials,
                 foundConfig!!,
-                accountDetailsUiState.value.groupMethod,
-                loginInfo.preconfigurationUrl
+                accountDetailsUiState.value.groupMethod
             )
 
             _accountDetailsUiState.update { currentState ->

@@ -16,11 +16,11 @@ class AccountSettingsFactory @Inject constructor(
     private val dbAccountSettingsStoreFactory: DbAccountSettingsStore.Factory,
 ) {
     @WorkerThread
-    fun create(accountId: AccountId, abortOnMissingMigration: Boolean = false): AccountSettings {
+    fun create(accountId: AccountId): AccountSettings {
         val store = when(accountId) {
             is LegacyAccount -> accountManagerSettingsStoreFactory.create(accountId.androidAccount)
             is DbAccountId -> dbAccountSettingsStoreFactory.create(accountId)
         }
-        return accountSettingsFactory.create(accountId, abortOnMissingMigration, store)
+        return accountSettingsFactory.create(accountId, store)
     }
 }

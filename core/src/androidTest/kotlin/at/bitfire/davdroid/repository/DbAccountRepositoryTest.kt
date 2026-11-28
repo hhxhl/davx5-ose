@@ -44,7 +44,7 @@ internal class DbAccountRepositoryTest {
     fun testCreateDbAccount_doesNotCreateAndroidAccount() = runTest {
         val config = DavResourceFinder.Configuration(cardDAV = null, calDAV = null, encountered401 = false)
 
-        dbAccountRepository.create("DB Account", null, config, GroupMethod.GROUP_VCARDS, null)
+        dbAccountRepository.create("DB Account", null, config, GroupMethod.GROUP_VCARDS)
 
         assertTrue(accountManager.getAccountsByType(context.getString(R.string.account_type_db)).isEmpty())
     }

@@ -84,13 +84,12 @@ internal class LegacyAccountRepository @Inject constructor(
         credentials: Credentials?,
         config: DavResourceFinder.Configuration,
         groupMethod: GroupMethod,
-        preconfigurationUrl: String?,
     ): LegacyAccount? {
         val account = Account(accountName, legacyAccountType)
         val accountId = LegacyAccount(account)
 
         // create Android account
-        val userData = AccountSettings.initialUserData(credentials, preconfigurationUrl)
+        val userData = AccountSettings.initialUserData(credentials)
         logger.log(Level.INFO, "Creating Android account {0} with initial config {1}", arrayOf(account, userData))
 
         if (!androidAccountManager.createAccount(account, userData, credentials?.password))

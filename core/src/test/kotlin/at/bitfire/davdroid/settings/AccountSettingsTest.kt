@@ -46,11 +46,8 @@ class AccountSettingsTest {
     private val automaticSyncManager = mockk<AutomaticSyncManager>(relaxed = true)
     private val accountSettings = AccountSettings(
         accountId = LegacyAccount(Account("test", "test")),
-        abortOnMissingMigration = false,
         store = store,
         automaticSyncManager = automaticSyncManager,
-        logger = mockk<Logger>(relaxed = true),
-        migrations = emptyMap(),
         settingsManager = settingsManager
     )
 
@@ -378,7 +375,7 @@ class AccountSettingsTest {
 
     @Test
     fun test_initialUserData() {
-        AccountSettings.initialUserData(null, null).let { userData ->
+        AccountSettings.initialUserData(null).let { userData ->
             assertEquals(CURRENT_VERSION.toString(), userData[KEY_SETTINGS_VERSION])
 
             // Credentials
@@ -386,15 +383,13 @@ class AccountSettingsTest {
             assertNull(userData[AccountSettings.KEY_CERTIFICATE_ALIAS])
             assertNull(userData[AccountSettings.KEY_AUTH_STATE])
 
-            // Preconfiguration URL
-            assertNull(userData[AccountSettings.KEY_PRECONFIGURATION_URL])
         }
     }
 
     @Test
     fun test_initialUserData_credentials() {
         val credentials = Credentials("username", null, "alias", AuthState())
-        AccountSettings.initialUserData(credentials, null).let { userData ->
+        AccountSettings.initialUserData(credentials).let { userData ->
             assertEquals(CURRENT_VERSION.toString(), userData[KEY_SETTINGS_VERSION])
 
             // Credentials
@@ -402,23 +397,7 @@ class AccountSettingsTest {
             assertEquals("alias", userData[AccountSettings.KEY_CERTIFICATE_ALIAS])
             assertEquals("{}", userData[AccountSettings.KEY_AUTH_STATE])
 
-            // Preconfiguration URL
-            assertNull(userData[AccountSettings.KEY_PRECONFIGURATION_URL])
         }
     }
 
-    @Test
-    fun test_initialUserData_preconfigurationUrl() {
-        AccountSettings.initialUserData(null, "https://example.com").let { userData ->
-            assertEquals(CURRENT_VERSION.toString(), userData[KEY_SETTINGS_VERSION])
-
-            // Credentials
-            assertNull(userData[AccountSettings.KEY_USERNAME])
-            assertNull(userData[AccountSettings.KEY_CERTIFICATE_ALIAS])
-            assertNull(userData[AccountSettings.KEY_AUTH_STATE])
-
-            // Preconfiguration URL
-            assertEquals("https://example.com", userData[AccountSettings.KEY_PRECONFIGURATION_URL])
-        }
-    }
 }

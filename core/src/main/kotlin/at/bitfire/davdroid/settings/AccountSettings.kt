@@ -6,20 +6,14 @@ package at.bitfire.davdroid.settings
 import android.accounts.AccountManager
 import androidx.annotation.WorkerThread
 import at.bitfire.davdroid.accounts.AccountId
-import at.bitfire.davdroid.settings.migration.AccountSettingsMigration
 import at.bitfire.davdroid.sync.AutomaticSyncManager
 import at.bitfire.davdroid.sync.SyncDataType
 import at.bitfire.davdroid.sync.account.InvalidAccountException
-import at.bitfire.synctools.util.trimToNull
 import at.bitfire.synctools.vcard.GroupMethod
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import net.openid.appauth.AuthState
-import java.util.Collections
-import java.util.logging.Level
-import java.util.logging.Logger
-import javax.inject.Provider
 
 /**
  * Manages settings of an account.
@@ -28,11 +22,8 @@ import javax.inject.Provider
 @WorkerThread   
 class AccountSettings @AssistedInject constructor(
     @Assisted val accountId: AccountId,
-    @Assisted val abortOnMissingMigration: Boolean,
     @Assisted private val store: AccountSettingsStore,
     private val automaticSyncManager: AutomaticSyncManager,
-    private val logger: Logger,
-    private val migrations: Map<Int, @JvmSuppressWildcards Provider<AccountSettingsMigration>>,
     private val settingsManager: SettingsManager
 ) {
 
@@ -41,47 +32,22 @@ class AccountSettings @AssistedInject constructor(
         @WorkerThread
         fun create(
             account: AccountId,
-            abortOnMissingMigration: Boolean,
             store: AccountSettingsStore
         ): AccountSettings
     }
 
     init {
-        // synchronize because account migration must only be run one time
-        synchronized(currentlyUpdating) {
-            if (currentlyUpdating.contains(accountId))
-                logger.warning("AccountSettings created during migration of $accountId – not running update()")
-            else {
-                val versionStr = store.getValue(KEY_SETTINGS_VERSION) ?: throw InvalidAccountException(accountId)
-                var version = 0
-                try {
-                    version = Integer.parseInt(versionStr)
-                } catch (e: NumberFormatException) {
-                    logger.log(Level.SEVERE, "Invalid account version: $versionStr", e)
-                }
-                logger.fine("Account $accountId has version $version, current version: $CURRENT_VERSION")
-
-                if (version < CURRENT_VERSION) {
-                    currentlyUpdating += accountId
-                    try {
-                        update(accountId, version, abortOnMissingMigration)
-                    } finally {
-                        currentlyUpdating -= accountId
-                    }
-                }
-            }
-        }
+        if (store.getValue(KEY_SETTINGS_VERSION)?.toIntOrNull() != CURRENT_VERSION)
+            throw InvalidAccountException(accountId)
     }
-
 
     /**
      * Stores the initial account settings into the database. This is used when creating a new account.
      * @param credentials         initial credentials to store (may be null)
-     * @param preconfigurationUrl initial preconfiguration URL to store (may be null)
      * @see initialUserData
      */
-    fun putInitialSettings(credentials: Credentials?, preconfigurationUrl: String?) {
-        val all = initialUserData(credentials, preconfigurationUrl)
+    fun putInitialSettings(credentials: Credentials?) {
+        val all = initialUserData(credentials)
 
         for ((key, value) in all) {
             store.putValue(key, value)
@@ -304,38 +270,9 @@ class AccountSettings @AssistedInject constructor(
     }
 
 
-    // update from previous account settings
-    private fun update(accountId: AccountId, baseVersion: Int, abortOnMissingMigration: Boolean) {
-        for (toVersion in baseVersion+1 ..CURRENT_VERSION) {
-            val fromVersion = toVersion - 1
-            logger.info("Updating account $accountId settings version $fromVersion → $toVersion")
-
-            val migration = migrations[toVersion]
-            if (migration == null) {
-                logger.severe("No AccountSettings migration $fromVersion → $toVersion")
-                if (abortOnMissingMigration)
-                    throw IllegalArgumentException("Missing AccountSettings migration $fromVersion → $toVersion")
-            } else {
-                try {
-                    migration.get().migrate(accountId, store)
-
-                    logger.info("Account settings version update to $toVersion successful")
-                    store.putValue(KEY_SETTINGS_VERSION, toVersion.toString())
-                } catch (e: Exception) {
-                    logger.log(Level.SEVERE, "Couldn't run AccountSettings migration $fromVersion → $toVersion", e)
-                }
-            }
-        }
-    }
-
-
     companion object {
 
-        /**
-         * Current (usually the newest) account settings version. It's used to
-         * determine whether a migration ([AccountSettingsMigration])
-         * should be performed.
-         */
+        /** Current account settings schema version. */
         const val CURRENT_VERSION = 22
         const val KEY_SETTINGS_VERSION = "version"
 
@@ -363,10 +300,8 @@ class AccountSettings @AssistedInject constructor(
         /** OAuth [AuthState] (serialized as JSON) */
         const val KEY_AUTH_STATE = "auth_state"
 
-        const val KEY_PRECONFIGURATION_URL = "preconfiguration_url"
 
         const val KEY_WIFI_ONLY = "wifi_only"               // sync on WiFi only (default: false)
-        const val KEY_WIFI_ONLY_SSIDS = "wifi_only_ssids"   // legacy migration key; no longer used for sync conditions
         const val KEY_IGNORE_VPNS = "ignore_vpns"           // ignore vpns at connection detection
 
         /** Time range limitation to the past [in days]. Values:
@@ -412,10 +347,8 @@ class AccountSettings @AssistedInject constructor(
             KEY_USERNAME,
             KEY_CERTIFICATE_ALIAS,
             KEY_AUTH_STATE,
-            KEY_PRECONFIGURATION_URL,
 
             KEY_WIFI_ONLY,
-            KEY_WIFI_ONLY_SSIDS,
             KEY_IGNORE_VPNS,
             KEY_TIME_RANGE_PAST_DAYS,
             KEY_DEFAULT_ALARM,
@@ -429,8 +362,6 @@ class AccountSettings @AssistedInject constructor(
 
         internal const val SYNC_INTERVAL_MANUALLY = -1L
 
-        /** Static property to remember which AccountSettings updates/migrations are currently running */
-        private val currentlyUpdating = Collections.synchronizedSet(mutableSetOf<AccountId>())
 
         /**
          * Returns the initial user data (as in [AccountManager.setUserData]) for creating a new account.
@@ -439,9 +370,8 @@ class AccountSettings @AssistedInject constructor(
          * - account settings scheme version
          * - authentication details
          * - client certificate alias
-         * - preconfiguration URL
          */
-        fun initialUserData(credentials: Credentials?, preconfigurationUrl: String?) = buildMap<String, String> {
+        fun initialUserData(credentials: Credentials?) = buildMap<String, String> {
             put(KEY_SETTINGS_VERSION, CURRENT_VERSION.toString())
 
             if (credentials != null) {
@@ -455,8 +385,6 @@ class AccountSettings @AssistedInject constructor(
                     put(KEY_AUTH_STATE, credentials.authState.jsonSerializeString())
             }
 
-            if (preconfigurationUrl != null)
-                put(KEY_PRECONFIGURATION_URL, preconfigurationUrl)
         }
 
     }

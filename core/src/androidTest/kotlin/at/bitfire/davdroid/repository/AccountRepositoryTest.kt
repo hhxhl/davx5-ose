@@ -306,7 +306,6 @@ class AccountRepositoryTest {
                 encountered401 = false,
             ),
             groupMethod = GroupMethod.GROUP_VCARDS,
-            preconfigurationUrl = null,
         )!!
     }
 

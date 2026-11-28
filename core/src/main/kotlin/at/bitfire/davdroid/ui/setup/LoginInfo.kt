@@ -15,8 +15,5 @@ data class LoginInfo(
     val suggestedAccountName: String? = null,
 
     /** group method that should be pre-selected */
-    val suggestedGroupMethod: GroupMethod = GroupMethod.GROUP_VCARDS,
-
-    /** The URL that was used for fetching the configuration, if any */
-    val preconfigurationUrl: String? = null
+    val suggestedGroupMethod: GroupMethod = GroupMethod.GROUP_VCARDS
 )
