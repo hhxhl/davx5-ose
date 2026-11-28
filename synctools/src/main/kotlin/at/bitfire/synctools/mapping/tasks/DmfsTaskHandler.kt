@@ -61,7 +61,7 @@ class DmfsTaskHandler(
         CompletedHandler(),
         PercentCompleteHandler(),
         RecurrenceFieldsHandler(),
-        AlarmsHandler(),
+        AlarmsHandler(providerName),
         CategoriesHandler(),
         CommentsHandler(),
         RelationsHandler(),

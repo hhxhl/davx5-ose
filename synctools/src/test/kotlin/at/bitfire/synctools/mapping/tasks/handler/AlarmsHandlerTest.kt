@@ -9,6 +9,8 @@ import android.content.Entity
 import android.net.Uri
 import androidx.core.content.contentValuesOf
 import at.bitfire.synctools.icalendar.plusAssign
+import at.bitfire.synctools.storage.TaskProvider
+import at.bitfire.synctools.storage.tasks.DmfsTasksContract
 import net.fortuna.ical4j.model.Property
 import net.fortuna.ical4j.model.component.VAlarm
 import net.fortuna.ical4j.model.component.VToDo
@@ -24,6 +26,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import java.time.Duration
+import java.time.Instant
 import kotlin.jvm.optionals.getOrNull
 
 @RunWith(RobolectricTestRunner::class)
@@ -143,6 +146,21 @@ class AlarmsHandlerTest {
         assertEquals(2, vToDo.alarms.size)
     }
 
+    @Test
+    fun `Etar absolute alarm uses UTC trigger`() {
+        val instant = Instant.parse("2026-12-01T00:00:00Z")
+        val vToDo = VToDo()
+        val input = Entity(ContentValues()).apply {
+            addSubValue(Uri.parse("irrelevant:"), contentValuesOf(
+                Alarm.MIMETYPE to Alarm.CONTENT_ITEM_TYPE,
+                DmfsTasksContract.ETAR_ABSOLUTE_ALARM to instant.toEpochMilli(),
+                Alarm.ALARM_TYPE to Alarm.ALARM_TYPE_MESSAGE
+            ))
+        }
+        AlarmsHandler(TaskProvider.ProviderName.Etar).process(input, input, vToDo)
+        assertEquals(1, vToDo.alarms.size)
+        assertEquals(instant, vToDo.alarms.first().triggerProperty.date)
+    }
 }
 
 private val VAlarm.actionProperty: Action?

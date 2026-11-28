@@ -9,6 +9,8 @@ import android.content.Entity
 import android.net.Uri
 import androidx.core.content.contentValuesOf
 import at.bitfire.synctools.mapping.tasks.VToDoUtil
+import at.bitfire.synctools.storage.TaskProvider
+import at.bitfire.synctools.storage.tasks.DmfsTasksContract
 import at.bitfire.synctools.storage.tasks.DmfsTaskList
 import at.bitfire.synctools.test.assertContentValuesEqual
 import io.mockk.every
@@ -25,6 +27,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import java.time.Duration
+import java.time.Instant
 import java.time.ZoneOffset
 import java.time.ZonedDateTime
 
@@ -34,6 +37,7 @@ class AlarmsBuilderTest {
     private val propertiesUri = Uri.parse("content://org.dmfs.tasks/properties")
     private val taskList = mockk<DmfsTaskList> {
         every { tasksPropertiesUri() } returns propertiesUri
+        every { providerName } returns TaskProvider.ProviderName.OpenTasks
     }
     private val builder = AlarmsBuilder(taskList)
 
@@ -100,4 +104,20 @@ class AlarmsBuilderTest {
         ), result.subValues.first().values)
     }
 
+    @Test
+    fun `Etar absolute alarm without start or due`() {
+        every { taskList.providerName } returns TaskProvider.ProviderName.Etar
+        val instant = Instant.parse("2026-12-01T00:00:00Z")
+        val alarm = VAlarm().also {
+            it.add<VAlarm>(Action(ImmutableAction.VALUE_DISPLAY))
+            it.add<VAlarm>(Trigger(instant))
+        }
+        val result = Entity(ContentValues())
+        builder.build(VToDoUtil.build(alarms = listOf(alarm)), result)
+        assertEquals(1, result.subValues.size)
+        val values = result.subValues.first().values
+        assertEquals(instant.toEpochMilli(), values.getAsLong(DmfsTasksContract.ETAR_ABSOLUTE_ALARM).toLong())
+        assertEquals(null, values.getAsInteger(Alarm.MINUTES_BEFORE))
+        assertEquals(null, values.getAsInteger(Alarm.REFERENCE))
+    }
 }

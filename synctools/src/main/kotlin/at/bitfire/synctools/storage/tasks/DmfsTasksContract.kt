@@ -39,4 +39,7 @@ object DmfsTasksContract {
      */
     const val UNKNOWN_PROPERTY_DATA = TaskContract.Properties.DATA0
 
+    /** Etar-only alarm property: absolute UTC trigger in epoch milliseconds. */
+    const val ETAR_ABSOLUTE_ALARM = "data4"
+
 }

@@ -9,6 +9,8 @@ import android.content.Entity
 import at.bitfire.synctools.icalendar.plusAssign
 import at.bitfire.synctools.icalendar.propertyListOf
 import at.bitfire.synctools.mapping.tasks.mimeType
+import at.bitfire.synctools.storage.TaskProvider
+import at.bitfire.synctools.storage.tasks.DmfsTasksContract
 import net.fortuna.ical4j.model.Property
 import net.fortuna.ical4j.model.component.VAlarm
 import net.fortuna.ical4j.model.component.VToDo
@@ -19,9 +21,12 @@ import net.fortuna.ical4j.model.property.Summary
 import net.fortuna.ical4j.model.property.Trigger
 import org.dmfs.tasks.contract.TaskContract.Property.Alarm
 import java.time.Duration
+import java.time.Instant
 import kotlin.jvm.optionals.getOrNull
 
-class AlarmsHandler : DmfsTaskEntityHandler {
+class AlarmsHandler(
+    private val providerName: TaskProvider.ProviderName? = null
+) : DmfsTaskEntityHandler {
 
     override fun process(from: Entity, main: Entity, to: VToDo) {
         val summary = to.getProperty<Summary>(Property.SUMMARY).getOrNull()?.value
@@ -31,14 +36,24 @@ class AlarmsHandler : DmfsTaskEntityHandler {
     }
 
     private fun processAlarm(values: ContentValues, summary: String?, to: VToDo) {
-        var props = propertyListOf(
-            Trigger(Duration.ofMinutes(-values.getAsLong(Alarm.MINUTES_BEFORE))).let {
+        val absolute = if (providerName == TaskProvider.ProviderName.Etar)
+            values.getAsLong(DmfsTasksContract.ETAR_ABSOLUTE_ALARM)
+        else
+            null
+        val trigger = if (absolute != null)
+            Trigger(Instant.ofEpochMilli(absolute))
+        else {
+            val minutes = values.getAsLong(Alarm.MINUTES_BEFORE) ?: return
+            Trigger(Duration.ofMinutes(-minutes)).let {
                 when (values.getAsInteger(Alarm.REFERENCE)) {
                     Alarm.ALARM_REFERENCE_START_DATE -> it.add(Related.START)
                     Alarm.ALARM_REFERENCE_DUE_DATE -> it.add(Related.END)
                     else -> it
                 }
-            },
+            }
+        }
+        var props = propertyListOf(
+            trigger,
             Action(
                 when (values.getAsInteger(Alarm.ALARM_TYPE)) {
                     Alarm.ALARM_TYPE_EMAIL -> Action.VALUE_EMAIL
