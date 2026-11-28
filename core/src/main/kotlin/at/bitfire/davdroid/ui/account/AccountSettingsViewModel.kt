@@ -77,7 +77,6 @@ class AccountSettingsViewModel @AssistedInject constructor(
         val syncIntervalTasks: Long? = null,
 
         val syncWifiOnly: Boolean = false,
-        val syncWifiOnlySSIDs: List<String>? = null,
         val ignoreVpns: Boolean = false,
 
         val credentials: Credentials = Credentials(),
@@ -146,7 +145,6 @@ class AccountSettingsViewModel @AssistedInject constructor(
                 syncIntervalTasks = accountSettings.getSyncInterval(SyncDataType.TASKS),
 
                 syncWifiOnly = accountSettings.getSyncWifiOnly(),
-                syncWifiOnlySSIDs = accountSettings.getSyncWifiOnlySSIDs(),
                 ignoreVpns = accountSettings.getIgnoreVpns(),
 
                 credentials = accountSettings.credentials(),
@@ -187,11 +185,6 @@ class AccountSettingsViewModel @AssistedInject constructor(
         }
     }
 
-    fun updateSyncWifiOnlySSIDs(ssids: List<String>?) {
-        updateSettingsAndReload {
-            setAccountSettingsUseCase.setSyncWifiOnlySSIDs(ssids)
-        }
-    }
 
     fun updateIgnoreVpns(ignoreVpns: Boolean) {
         updateSettingsAndReload {

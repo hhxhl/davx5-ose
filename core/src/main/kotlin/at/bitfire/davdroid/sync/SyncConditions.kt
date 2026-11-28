@@ -5,15 +5,11 @@
 package at.bitfire.davdroid.sync
 
 import android.content.Context
-import android.content.Intent
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
-import android.net.wifi.WifiManager
 import androidx.core.content.getSystemService
-import at.bitfire.davdroid.permissions.PermissionUtils
 import at.bitfire.davdroid.settings.AccountSettings
 import at.bitfire.davdroid.ui.NotificationRegistry
-import at.bitfire.davdroid.ui.account.WifiPermissionsActivity
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -36,39 +32,6 @@ class SyncConditions @AssistedInject constructor(
         fun create(accountSettings: AccountSettings): SyncConditions
     }
 
-
-    /**
-     * Checks whether we are connected to the correct wifi (SSID) defined by user in the
-     * account settings.
-     *
-     * Note: Should be connected to some wifi before calling.
-     *
-     * @return *true* if connected to the correct wifi OR no wifi names were specified in
-     * account settings; *false* otherwise
-     */
-    internal fun correctWifiSsid(): Boolean {
-        accountSettings.getSyncWifiOnlySSIDs()?.let { onlySSIDs ->
-            // check required permissions and location status
-            if (!PermissionUtils.canAccessWifiSsid(context)) {
-                // not all permissions granted; show notification
-                val intent = WifiPermissionsActivity.createIntent(context, accountSettings.accountId)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                notificationRegistry.notifyPermissions(intent)
-
-                logger.warning("Can't access WiFi SSID, aborting sync")
-                return false
-            }
-
-            val wifi = context.getSystemService<WifiManager>()!!
-            @Suppress("DEPRECATION") val info = wifi.connectionInfo
-            if (info == null || !onlySSIDs.contains(info.ssid.trim('"'))) {
-                logger.info("Connected to wrong WiFi network (${info.ssid}), aborting sync")
-                return false
-            }
-            logger.fine("Connected to WiFi network ${info.ssid}")
-        }
-        return true
-    }
 
     /**
      * Checks whether we are connected to the Internet.
@@ -141,7 +104,6 @@ class SyncConditions @AssistedInject constructor(
     /**
      * Checks whether user imposed sync conditions from settings are met:
      * - Sync only on WiFi?
-     * - Sync only on specific WiFi (SSID)?
      *
      * @return *true* if conditions are met; *false* if not
      */
@@ -155,10 +117,7 @@ class SyncConditions @AssistedInject constructor(
             logger.info("Not on connected WiFi, stopping")
             return false
         }
-        // If execution reaches this point, we're on a connected WiFi
-
-        // Check whether we are connected to the correct WiFi (in case SSID was provided)
-        return correctWifiSsid()
+        return true
     }
 
 }

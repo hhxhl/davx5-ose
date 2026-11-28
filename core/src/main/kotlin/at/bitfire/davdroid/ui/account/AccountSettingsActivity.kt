@@ -49,10 +49,6 @@ class AccountSettingsActivity: AppCompatActivity() {
             AccountSettingsScreen(
                 accountId = accountId,
                 editPassword = intent.getBooleanExtra(EXTRA_EDIT_PASSWORD, false),
-                onNavWifiPermissionsScreen = {
-                    val intent = WifiPermissionsActivity.createIntent(this, accountId)
-                    startActivity(intent)
-                },
                 onNavUp = ::onSupportNavigateUp,
             )
         }

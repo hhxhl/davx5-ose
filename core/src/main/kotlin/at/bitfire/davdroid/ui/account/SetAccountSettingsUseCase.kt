@@ -60,9 +60,6 @@ class SetAccountSettingsUseCase @AssistedInject constructor(
         accountSettings.setSyncWiFiOnly(wifiOnly)
     }
 
-    suspend fun setSyncWifiOnlySSIDs(ssids: List<String>?) = runInAppScope {
-        accountSettings.setSyncWifiOnlySSIDs(ssids)
-    }
 
     suspend fun setIgnoreVpns(ignoreVpns: Boolean) = runInAppScope {
         accountSettings.setIgnoreVpns(ignoreVpns)

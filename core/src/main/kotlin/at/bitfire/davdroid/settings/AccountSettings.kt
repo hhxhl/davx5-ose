@@ -184,18 +184,6 @@ class AccountSettings @AssistedInject constructor(
         automaticSyncManager.updateAutomaticSync(accountId)
     }
 
-    fun getSyncWifiOnlySSIDs(): List<String>? =
-        if (getSyncWifiOnly()) {
-            val strSsids = if (settingsManager.containsKey(KEY_WIFI_ONLY_SSIDS))
-                settingsManager.getString(KEY_WIFI_ONLY_SSIDS)
-            else
-                store.getValue(KEY_WIFI_ONLY_SSIDS)
-            strSsids?.split(',')
-        } else
-            null
-    fun setSyncWifiOnlySSIDs(ssids: List<String>?) =
-        store.putValue(KEY_WIFI_ONLY_SSIDS, ssids?.joinToString(",").trimToNull())
-
     fun getIgnoreVpns(): Boolean =
         when (store.getValue(KEY_IGNORE_VPNS)) {
             null -> settingsManager.getBoolean(KEY_IGNORE_VPNS)
@@ -378,7 +366,7 @@ class AccountSettings @AssistedInject constructor(
         const val KEY_PRECONFIGURATION_URL = "preconfiguration_url"
 
         const val KEY_WIFI_ONLY = "wifi_only"               // sync on WiFi only (default: false)
-        const val KEY_WIFI_ONLY_SSIDS = "wifi_only_ssids"   // restrict sync to specific WiFi SSIDs
+        const val KEY_WIFI_ONLY_SSIDS = "wifi_only_ssids"   // legacy migration key; no longer used for sync conditions
         const val KEY_IGNORE_VPNS = "ignore_vpns"           // ignore vpns at connection detection
 
         /** Time range limitation to the past [in days]. Values:

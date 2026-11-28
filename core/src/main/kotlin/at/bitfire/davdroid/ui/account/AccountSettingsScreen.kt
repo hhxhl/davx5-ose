@@ -76,14 +76,12 @@ import kotlinx.coroutines.launch
 fun AccountSettingsScreen(
     onNavUp: () -> Unit,
     accountId: AccountId,
-    editPassword: Boolean = false,
-    onNavWifiPermissionsScreen: () -> Unit
+    editPassword: Boolean = false
 ) {
     val model = hiltViewModel { factory: AccountSettingsViewModel.Factory ->
         factory.create(accountId)
     }
     val uiState by model.uiState.collectAsState()
-    val canAccessWifiSsid by PermissionUtils.rememberCanAccessWifiSsid()
 
     // contract to open the browser for re-authentication
     val authRequestContract = rememberLauncherForActivityResult(model.authorizationContract()) { authResponse ->
@@ -100,8 +98,6 @@ fun AccountSettingsScreen(
             status = uiState.status,
 
             // Sync settings
-            canAccessWifiSsid = canAccessWifiSsid,
-            onSyncWifiOnlyPermissionsAction = onNavWifiPermissionsScreen,
             hasContactsSync = uiState.hasContactsSync,
             contactsSyncInterval = uiState.syncIntervalContacts,
             onUpdateContactsSyncInterval = model::updateContactsSyncInterval,
@@ -113,8 +109,6 @@ fun AccountSettingsScreen(
             onUpdateTasksSyncInterval = model::updateTasksSyncInterval,
             syncOnlyOnWifi = uiState.syncWifiOnly,
             onUpdateSyncOnlyOnWifi = model::updateSyncWifiOnly,
-            onlyOnSsids = uiState.syncWifiOnlySSIDs,
-            onUpdateOnlyOnSsids = model::updateSyncWifiOnlySSIDs,
             ignoreVpns = uiState.ignoreVpns,
             onUpdateIgnoreVpns = model::updateIgnoreVpns,
 
@@ -151,8 +145,6 @@ fun AccountSettingsScreen(
     status: String? = null,
 
     // Sync settings
-    canAccessWifiSsid: Boolean,
-    onSyncWifiOnlyPermissionsAction: () -> Unit,
     hasContactsSync: Boolean,
     contactsSyncInterval: Long?,
     onUpdateContactsSyncInterval: ((Long) -> Unit) = {},
@@ -164,8 +156,6 @@ fun AccountSettingsScreen(
     onUpdateTasksSyncInterval: ((Long) -> Unit) = {},
     syncOnlyOnWifi: Boolean,
     onUpdateSyncOnlyOnWifi: (Boolean) -> Unit = {},
-    onlyOnSsids: List<String>?,
-    onUpdateOnlyOnSsids: (List<String>) -> Unit = {},
     ignoreVpns: Boolean,
     onUpdateIgnoreVpns: (Boolean) -> Unit = {},
 
@@ -234,8 +224,6 @@ fun AccountSettingsScreen(
                 snackbarHostState = snackbarHostState,
 
                 // Sync settings
-                canAccessWifiSsid = canAccessWifiSsid,
-                onSyncWifiOnlyPermissionsAction = onSyncWifiOnlyPermissionsAction,
                 hasContactsSync = hasContactsSync,
                 contactsSyncInterval = contactsSyncInterval,
                 onUpdateContactsSyncInterval = onUpdateContactsSyncInterval,
@@ -247,8 +235,6 @@ fun AccountSettingsScreen(
                 onUpdateTaskSyncInterval = onUpdateTasksSyncInterval,
                 syncOnlyOnWifi = syncOnlyOnWifi,
                 onUpdateSyncOnlyOnWifi = onUpdateSyncOnlyOnWifi,
-                onlyOnSsids = onlyOnSsids,
-                onUpdateOnlyOnSsids = onUpdateOnlyOnSsids,
                 ignoreVpns = ignoreVpns,
                 onUpdateIgnoreVpns = onUpdateIgnoreVpns,
 
@@ -282,8 +268,6 @@ fun AccountSettings_FromModel(
     snackbarHostState: SnackbarHostState,
 
     // Sync settings
-    canAccessWifiSsid: Boolean,
-    onSyncWifiOnlyPermissionsAction: () -> Unit,
     hasContactsSync: Boolean,
     contactsSyncInterval: Long?,
     onUpdateContactsSyncInterval: ((Long) -> Unit) = {},
@@ -295,8 +279,6 @@ fun AccountSettings_FromModel(
     onUpdateTaskSyncInterval: ((Long) -> Unit) = {},
     syncOnlyOnWifi: Boolean,
     onUpdateSyncOnlyOnWifi: (Boolean) -> Unit = {},
-    onlyOnSsids: List<String>?,
-    onUpdateOnlyOnSsids: (List<String>) -> Unit = {},
     ignoreVpns: Boolean,
     onUpdateIgnoreVpns: (Boolean) -> Unit = {},
 
@@ -323,8 +305,6 @@ fun AccountSettings_FromModel(
 ) {
     Column(Modifier.padding(8.dp)) {
         SyncSettings(
-            canAccessWifiSsid = canAccessWifiSsid,
-            onSyncWifiOnlyPermissionsAction = onSyncWifiOnlyPermissionsAction,
             hasContactsSync = hasContactsSync,
             contactsSyncInterval = contactsSyncInterval,
             onUpdateContactsSyncInterval = onUpdateContactsSyncInterval,
@@ -336,8 +316,6 @@ fun AccountSettings_FromModel(
             onUpdateTaskSyncInterval = onUpdateTaskSyncInterval,
             syncOnlyOnWifi = syncOnlyOnWifi,
             onUpdateSyncOnlyOnWifi = onUpdateSyncOnlyOnWifi,
-            onlyOnSsids = onlyOnSsids,
-            onUpdateOnlyOnSsids = onUpdateOnlyOnSsids,
             ignoreVpns = ignoreVpns,
             onUpdateIgnoreVpns = onUpdateIgnoreVpns
         )
@@ -373,8 +351,6 @@ fun AccountSettings_FromModel(
 
 @Composable
 fun SyncSettings(
-    canAccessWifiSsid: Boolean,
-    onSyncWifiOnlyPermissionsAction: () -> Unit,
     hasContactsSync: Boolean,
     contactsSyncInterval: Long?,
     onUpdateContactsSyncInterval: ((Long) -> Unit) = {},
@@ -386,8 +362,6 @@ fun SyncSettings(
     onUpdateTaskSyncInterval: ((Long) -> Unit) = {},
     syncOnlyOnWifi: Boolean,
     onUpdateSyncOnlyOnWifi: (Boolean) -> Unit = {},
-    onlyOnSsids: List<String>?,
-    onUpdateOnlyOnSsids: (List<String>) -> Unit = {},
     ignoreVpns: Boolean,
     onUpdateIgnoreVpns: (Boolean) -> Unit = {}
 ) {
@@ -426,53 +400,6 @@ fun SyncSettings(
             checked = syncOnlyOnWifi,
             onCheckedChange = onUpdateSyncOnlyOnWifi
         )
-
-        var showWifiOnlySsidsDialog by remember { mutableStateOf(false) }
-        Setting(
-            icon = null,
-            name = stringResource(R.string.settings_sync_wifi_only_ssids),
-            enabled = syncOnlyOnWifi,
-            summary =
-            if (onlyOnSsids != null)
-                stringResource(R.string.settings_sync_wifi_only_ssids_on, onlyOnSsids.joinToString(", "))
-            else
-                stringResource(R.string.settings_sync_wifi_only_ssids_off),
-            onClick = {
-                showWifiOnlySsidsDialog = true
-            }
-        )
-        if (showWifiOnlySsidsDialog)
-            EditTextInputDialog(
-                title = stringResource(R.string.settings_sync_wifi_only_ssids_message),
-                initialValue = onlyOnSsids?.joinToString(", ") ?: "",
-                onValueEntered = { newValue ->
-                    val newSsids = newValue.split(',')
-                        .map { it.trim() }
-                        .distinct()
-                    onUpdateOnlyOnSsids(newSsids)
-                    showWifiOnlySsidsDialog = false
-                },
-                onDismiss = { showWifiOnlySsidsDialog = false }
-            )
-
-        if (LocalInspectionMode.current || onlyOnSsids != null)
-            ActionCard(
-                icon = if (!canAccessWifiSsid) Icons.Default.SyncProblem else Icons.Default.Info,
-                actionText = stringResource(R.string.settings_sync_wifi_only_ssids_permissions_action),
-                onAction = onSyncWifiOnlyPermissionsAction
-            ) {
-                Column {
-                    if (!canAccessWifiSsid)
-                        Text(stringResource(R.string.settings_sync_wifi_only_ssids_permissions_required))
-                    Text(
-                        stringResource(
-                            R.string.wifi_permissions_background_location_disclaimer, stringResource(
-                                R.string.app_name)
-                        ),
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                }
-            }
 
         SwitchSetting(
             icon = null,
@@ -770,8 +697,6 @@ fun AccountSettingsScreen_Preview() {
             status = "Some Status",
 
             // Sync settings
-            canAccessWifiSsid = true,
-            onSyncWifiOnlyPermissionsAction = {},
             hasContactsSync = true,
             contactsSyncInterval = 80000L,
             onUpdateContactsSyncInterval = {},
@@ -783,8 +708,6 @@ fun AccountSettingsScreen_Preview() {
             onUpdateTasksSyncInterval = {},
             syncOnlyOnWifi = true,
             onUpdateSyncOnlyOnWifi = {},
-            onlyOnSsids = listOf("HeyWifi", "Another"),
-            onUpdateOnlyOnSsids = {},
             ignoreVpns = true,
             onUpdateIgnoreVpns = {},
 
