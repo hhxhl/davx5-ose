@@ -24,7 +24,6 @@ import at.bitfire.davdroid.settings.SettingsManager
 import at.bitfire.davdroid.sync.TasksAppManager
 import at.bitfire.davdroid.ui.intro.BackupsPage
 import at.bitfire.davdroid.ui.intro.BatteryOptimizationsPageViewModel
-import at.bitfire.davdroid.ui.intro.OpenSourcePage
 import at.bitfire.davdroid.util.broadcastReceiverFlow
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -103,7 +102,6 @@ class AppSettingsViewModel @Inject constructor(
     fun updateLauncherIconHidden(hidden: Boolean) {
         LauncherIcon.setHidden(context, hidden)
         _launcherIconHidden.value = LauncherIcon.isHidden(context)
-        if (!hidden) UiUtils.updateShortcuts(context)
     }
 
     fun theme() = settings.getIntFlow(Settings.PREFERRED_THEME)
@@ -115,7 +113,6 @@ class AppSettingsViewModel @Inject constructor(
     fun resetHints() = viewModelScope.launch(ioDispatcher) {
         settings.remove(BackupsPage.Model.SETTING_BACKUPS_ACCEPTED)
         settings.remove(BatteryOptimizationsPageViewModel.HINT_BATTERY_OPTIMIZATIONS)
-        settings.remove(OpenSourcePage.Model.SETTING_NEXT_DONATION_POPUP)
         settings.remove(TasksViewModel.HINT_OPENTASKS_NOT_INSTALLED)
     }
 

@@ -56,9 +56,6 @@ include(":features:feature-flags:template:experimental")
 include(":features:feature-flags:new-account-system:api")
 include(":features:feature-flags:new-account-system:experimental")
 
-include(":features:preconfigured-settings:api")
-include(":features:preconfigured-settings:shared")
-include(":features:preconfigured-settings:external-scanner")
 
 // Uncomment for debugging / working in the subprojects.
 // Make sure that you have checked out the desired branch in the respective subproject!

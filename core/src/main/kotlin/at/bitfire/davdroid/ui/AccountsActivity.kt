@@ -30,12 +30,8 @@ class AccountsActivity: AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // handle "Sync all" intent from launcher shortcut
-        val syncAccounts = intent.action == Intent.ACTION_SYNC
-
         setContent {
             AccountsScreen(
-                initialSyncAccounts = syncAccounts,
                 onShowAppIntro = {
                     introActivityLauncher.launch(null)
                 },

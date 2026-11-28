@@ -8,7 +8,9 @@ import android.content.Context
 import at.bitfire.davdroid.di.qualifier.ApplicationScope
 import at.bitfire.davdroid.di.qualifier.IoDispatcher
 import at.bitfire.davdroid.startup.StartupAction.Companion.PRIORITY_LAST
-import at.bitfire.davdroid.ui.UiUtils
+import android.content.pm.ShortcutManager
+import android.os.Build
+import androidx.core.content.getSystemService
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -16,9 +18,9 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /**
- * Creates/updates the app's dynamic shortcuts.
+ * Removes obsolete scheduled push work and launcher shortcuts left by earlier versions.
  */
-class DynamicShortcutsAction @Inject constructor(
+class RemovedFeaturesCleanupAction @Inject constructor(
     @ApplicationScope private val applicationScope: CoroutineScope,
     @ApplicationContext private val context: Context,
     @IoDispatcher private val ioDispatcher: CoroutineDispatcher
@@ -29,7 +31,12 @@ class DynamicShortcutsAction @Inject constructor(
     override fun onAppCreate() {
         applicationScope.launch(ioDispatcher) {
             androidx.work.WorkManager.getInstance(context).cancelUniqueWork("push-registration")
-            UiUtils.updateShortcuts(context)
+            if (Build.VERSION.SDK_INT >= 25) {
+                context.getSystemService<ShortcutManager>()?.let { manager ->
+                    manager.removeDynamicShortcuts(listOf("syncAllAccounts"))
+                    manager.disableShortcuts(listOf("syncAllAccounts"))
+                }
+            }
         }
     }
 

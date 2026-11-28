@@ -102,7 +102,6 @@ dependencies {
     implementation(project(":features:feature-flags:api"))
     implementation(project(":features:feature-flags:new-account-system:api"))
     implementation(project(":features:experimental-settings:api"))
-    implementation(project(":features:preconfigured-settings:api"))
 
     // Kotlin / Android
     implementation(libs.kotlin.stdlib)
@@ -140,8 +139,6 @@ dependencies {
     implementation(libs.androidx.compose.ui.toolingPreview)
 
     // Glance Widgets
-    implementation(libs.androidx.glance.base)
-    implementation(libs.androidx.glance.material3)
 
     // Jetpack Room
     implementation(libs.androidx.room.runtime)
@@ -192,7 +189,6 @@ dependencies {
     androidTestImplementation(libs.ktor.client.mock)
     androidTestImplementation(libs.mockk.android)
     androidTestImplementation(testFixtures(project(":synctools")))
-    androidTestImplementation(project(":features:preconfigured-settings:external-scanner"))
 
     testImplementation(kotlin("test"))
     testImplementation(libs.assertk)

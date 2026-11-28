@@ -85,17 +85,12 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun AccountsScreen(
-    initialSyncAccounts: Boolean,
     onShowAppIntro: () -> Unit,
     accountsDrawerHandler: AccountsDrawerHandler,
     onAddAccount: () -> Unit,
     onShowAccount: (AccountId) -> Unit,
     onManagePermissions: () -> Unit,
-    model: AccountsViewModel = hiltViewModel(
-        creationCallback = { factory: AccountsViewModel.Factory ->
-            factory.create(initialSyncAccounts)
-        }
-    )
+    model: AccountsViewModel = hiltViewModel()
 ) {
     val accounts by model.accountInfos.collectAsStateWithLifecycle(emptyList())
     val showSyncAll by model.showSyncAll.collectAsStateWithLifecycle(true)

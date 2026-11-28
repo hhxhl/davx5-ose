@@ -5,12 +5,8 @@
 package at.bitfire.davdroid.ui
 
 import android.content.Context
-import android.content.Intent
-import android.content.pm.ShortcutInfo
-import android.content.pm.ShortcutManager
 import android.graphics.Typeface
 import android.graphics.drawable.AdaptiveIconDrawable
-import android.graphics.drawable.Icon
 import android.os.Build
 import android.text.Spanned
 import android.text.style.StyleSpan
@@ -54,7 +50,6 @@ object UiUtils {
         fun settingsManager(): SettingsManager
     }
 
-    const val SHORTCUT_SYNC_ALL = "syncAllAccounts"
 
 
     @Composable
@@ -76,25 +71,6 @@ object UiUtils {
         val settings = EntryPointAccessors.fromApplication(context, UiUtilsEntryPoint::class.java).settingsManager()
         val mode = settings.getIntOrNull(Settings.PREFERRED_THEME) ?: Settings.PREFERRED_THEME_DEFAULT
         AppCompatDelegate.setDefaultNightMode(mode)
-    }
-
-    fun updateShortcuts(context: Context) {
-        if (LauncherIcon.isHidden(context)) return
-        if (Build.VERSION.SDK_INT >= 25)
-            context.getSystemService<ShortcutManager>()?.let { shortcutManager ->
-                try {
-                    shortcutManager.dynamicShortcuts = listOf(
-                        ShortcutInfo.Builder(context, SHORTCUT_SYNC_ALL)
-                            .setIcon(Icon.createWithResource(context, R.drawable.ic_sync_shortcut))
-                            .setShortLabel(context.getString(R.string.accounts_sync_all))
-                            .setIntent(Intent(Intent.ACTION_SYNC, null, context, AccountsActivity::class.java))
-                            .build()
-                    )
-                } catch (e: Exception) {
-                    val logger = EntryPointAccessors.fromApplication(context, UiUtilsEntryPoint::class.java).logger()
-                    logger.log(Level.WARNING, "Couldn't update dynamic shortcut(s)", e)
-                }
-            }
     }
 
     @Composable

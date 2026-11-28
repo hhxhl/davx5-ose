@@ -16,7 +16,6 @@ import android.os.PowerManager
 import android.provider.CalendarContract
 import android.provider.ContactsContract
 import androidx.core.content.getSystemService
-import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.work.WorkInfo
@@ -39,9 +38,6 @@ import at.bitfire.davdroid.ui.intro.IntroPage
 import at.bitfire.davdroid.ui.intro.IntroPageFactory
 import at.bitfire.davdroid.util.broadcastReceiverFlow
 import at.bitfire.davdroid.util.packageChangedFlow
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
-import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -59,9 +55,8 @@ import kotlinx.coroutines.launch
 import java.text.Collator
 import java.util.logging.Logger
 
-@HiltViewModel(assistedFactory = AccountsViewModel.Factory::class)
-class AccountsViewModel @AssistedInject constructor(
-    @Assisted private val syncAccountsOnInit: Boolean,
+@HiltViewModel
+class AccountsViewModel @javax.inject.Inject constructor(
     private val accountRepository: AccountRepository,
     val composableItems: Set<@JvmSuppressWildcards FlavorComposable>,
     @ApplicationContext private val context: Context,
@@ -73,10 +68,6 @@ class AccountsViewModel @AssistedInject constructor(
     private val syncPendingProvider: SyncPendingProvider
 ): ViewModel() {
 
-    @AssistedFactory
-    interface Factory {
-        fun create(syncAccountsOnInit: Boolean): AccountsViewModel
-    }
 
     // Accounts UI state
 
@@ -276,18 +267,11 @@ class AccountsViewModel @AssistedInject constructor(
     }
 
 
-    init {
-        if (syncAccountsOnInit)
-            syncAllAccounts()
-    }
 
     
     // actions
 
     fun syncAllAccounts() {
-        // report shortcut action to system
-        ShortcutManagerCompat.reportShortcutUsed(context, UiUtils.SHORTCUT_SYNC_ALL)
-
         // Enqueue sync worker for all accounts and authorities. Will sync once internet is available
         viewModelScope.launch {
             for (accountId in accountRepository.getAll())

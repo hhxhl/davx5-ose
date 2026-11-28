@@ -6,7 +6,7 @@ package at.bitfire.davdroid.di
 
 import at.bitfire.davdroid.startup.AppCompatThemeSetup
 import at.bitfire.davdroid.startup.CrashHandlerSetup
-import at.bitfire.davdroid.startup.DynamicShortcutsAction
+import at.bitfire.davdroid.startup.RemovedFeaturesCleanupAction
 import at.bitfire.davdroid.startup.EnableAccountsCleanupAction
 import at.bitfire.davdroid.startup.StartupAction
 import at.bitfire.davdroid.startup.StrictModeSetup
@@ -31,7 +31,7 @@ interface StartupActionsModule {
 
     @Binds
     @IntoSet
-    fun dynamicShortcutsAction(impl: DynamicShortcutsAction): StartupAction
+    fun removedFeaturesCleanupAction(impl: RemovedFeaturesCleanupAction): StartupAction
 
     @Binds
     @IntoSet
