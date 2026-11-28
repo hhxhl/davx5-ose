@@ -15,7 +15,6 @@ import at.bitfire.synctools.vcard.GroupMethod
 data class SyncSettings(
     // AccountSettings (same order)
     val syncWifiOnly: Boolean,
-    val syncWifiOnlySSIDs: List<String>?,
     val ignoreVpns: Boolean,
     val timeRangePastDays: Int?,
     val defaultAlarm: Int?,

@@ -4,11 +4,9 @@
 
 package at.bitfire.davdroid.resource.local
 
-import android.content.ContentUris
 import android.content.Context
 import android.net.Uri
 import androidx.core.content.contentValuesOf
-import at.bitfire.synctools.storage.TaskProvider
 import at.bitfire.synctools.storage.tasks.DmfsRecurringTaskList
 import at.bitfire.synctools.storage.tasks.DmfsTasksContract
 import at.bitfire.synctools.storage.tasks.TaskAndExceptions
@@ -21,7 +19,7 @@ import java.util.Optional
 import java.util.logging.Logger
 
 /**
- * Represents a Dmfs Task (OpenTasks and Tasks.org) entry
+ * Represents an Etar task using the DMFS contract
  */
 class LocalTask(
     val recurringTaskList: DmfsRecurringTaskList,
@@ -140,15 +138,7 @@ class LocalTask(
             })
             .toString()
 
-    override fun getViewUri(context: Context): Uri? =
-        when (taskList.providerName) {
-            TaskProvider.ProviderName.OpenTasks -> {
-                val contentUri = Tasks.getContentUri(taskList.providerName.authority)
-                ContentUris.withAppendedId(contentUri, id)
-            }
-            // Tasks.org can't handle view content URIs (missing intent-filter)
-            // Jtx Board tasks are [LocalJtxICalObject]s
-            else -> null
-        }
+    // Etar does not expose an ACTION_VIEW intent for individual task content URIs.
+    override fun getViewUri(context: Context): Uri? = null
 
 }

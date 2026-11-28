@@ -9,7 +9,6 @@ object SyncSettingsFixtures {
 
     fun default() = SyncSettings(
         syncWifiOnly = false,
-        syncWifiOnlySSIDs = null,
         ignoreVpns = true,
         timeRangePastDays = 90,
         defaultAlarm = null,

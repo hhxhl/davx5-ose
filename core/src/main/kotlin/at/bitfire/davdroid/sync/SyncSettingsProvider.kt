@@ -20,7 +20,6 @@ class SyncSettingsProvider @Inject constructor(
         withContext(ioDispatcher) {
             SyncSettings(
                 syncWifiOnly = accountSettings.getSyncWifiOnly(),
-                syncWifiOnlySSIDs = accountSettings.getSyncWifiOnlySSIDs(),
                 ignoreVpns = accountSettings.getIgnoreVpns(),
                 timeRangePastDays = accountSettings.getTimeRangePastDays(),
                 defaultAlarm = accountSettings.getDefaultAlarm(),
