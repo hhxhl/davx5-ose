@@ -51,14 +51,12 @@ class TasksViewModel @Inject constructor(
 
 
     var etarInstalled by mutableStateOf(false)
-    var etarAccessible by mutableStateOf(false)
 
 
     init {
         viewModelScope.launch {
             packageChangedFlow(context).collect {
-                etarInstalled = context.packageManager.resolveContentProvider(TaskProvider.ProviderName.Etar.authority, 0) != null
-                etarAccessible = TaskProvider.hasEtarAccess(context)
+                etarInstalled = TaskProvider.isEtarAvailable(context)
             }
         }
     }

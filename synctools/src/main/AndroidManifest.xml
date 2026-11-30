@@ -12,7 +12,7 @@
 
 
 
-    <!-- Etar: signature permissions, granted only with a matching certificate -->
+    <!-- Etar task permissions: requested at runtime -->
     <uses-permission android:name="ws.xsoh.etar.permission.READ_TASKS" />
     <uses-permission android:name="ws.xsoh.etar.permission.WRITE_TASKS" />
 

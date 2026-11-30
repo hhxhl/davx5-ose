@@ -114,7 +114,6 @@ fun PermissionsScreen(
             }
         },
         etarAvailable = model.etarAvailable,
-        etarAccessible = model.etarAccessible,
         modifier = modifier
     )
 }
@@ -125,8 +124,7 @@ fun PermissionsScreen(
     keepPermissions: Boolean?,
     onKeepPermissionsRequested: () -> Unit,
     modifier: Modifier = Modifier,
-    etarAvailable: Boolean = false,
-    etarAccessible: Boolean = false
+    etarAvailable: Boolean = false
 ) {
     Column(
         modifier = modifier
@@ -158,6 +156,7 @@ fun PermissionsScreen(
             allPermissions.addAll(PermissionUtils.CALENDAR_PERMISSIONS)
             allPermissions.addAll(PermissionUtils.POST_NOTIFICATIONS_PERMISSIONS)
             allPermissions.addAll(PermissionUtils.ACCESS_LOCAL_NETWORK_PERMISSIONS)
+            if (etarAvailable) allPermissions.addAll(TaskProvider.ProviderName.Etar.requiredPermissions())
             PermissionSwitchRow(
                 text = stringResource(R.string.permissions_all_title),
                 permissions = allPermissions,
@@ -201,12 +200,14 @@ fun PermissionsScreen(
                 )
 
 
-            // Signature permissions cannot be requested by a runtime permission switch.
             if (etarAvailable) {
-                Text(stringResource(R.string.permissions_etar_title), style = MaterialTheme.typography.bodyLarge,
-                    modifier = Modifier.padding(top = 4.dp))
-                Text(stringResource(if (etarAccessible) R.string.permissions_etar_granted else R.string.permissions_etar_signature_required),
-                    style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = 4.dp))
+                PermissionSwitchRow(
+                    text = stringResource(R.string.permissions_etar_title),
+                    summaryWhenGranted = stringResource(R.string.permissions_etar_granted),
+                    summaryWhenNotGranted = stringResource(R.string.permissions_etar_required),
+                    permissions = TaskProvider.ProviderName.Etar.requiredPermissions(),
+                    modifier = Modifier.padding(vertical = 4.dp)
+                )
             }
 
             Text(

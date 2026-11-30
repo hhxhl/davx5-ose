@@ -69,7 +69,7 @@ class TasksAppManager @Inject constructor(
      * Converts an authority to a [ProviderName], if the authority is known and the provider is installed.
      */
     private fun authorityToProviderName(authority: String): ProviderName? =
-        ProviderName.Etar.takeIf { it.authority == authority && TaskProvider.hasEtarAccess(context) }
+        ProviderName.Etar.takeIf { it.authority == authority && TaskProvider.isEtarAvailable(context) }
 
 
     /**
@@ -77,8 +77,8 @@ class TasksAppManager @Inject constructor(
      */
     @WorkerThread
     fun selectProvider(selectedProvider: ProviderName?) {
-        if (selectedProvider != null && (selectedProvider != ProviderName.Etar || !TaskProvider.hasEtarAccess(context))) {
-            logger.warning("Etar task access requires matching signing certificates and task permissions")
+        if (selectedProvider != null && (selectedProvider != ProviderName.Etar || !TaskProvider.isEtarAvailable(context))) {
+            logger.warning("Etar task provider is not installed")
             return
         }
         logger.info("Selecting tasks app: $selectedProvider")

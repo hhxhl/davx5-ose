@@ -27,8 +27,6 @@ class PermissionsViewModel @Inject constructor(
         private set
     var etarAvailable by mutableStateOf(false)
         private set
-    var etarAccessible by mutableStateOf(false)
-        private set
 
     init {
         viewModelScope.launch {
@@ -47,8 +45,7 @@ class PermissionsViewModel @Inject constructor(
             needKeepPermissions = pm.isAutoRevokeWhitelisted
         }
 
-        etarAvailable = pm.resolveContentProvider(TaskProvider.ProviderName.Etar.authority, 0) != null
-        etarAccessible = TaskProvider.hasEtarAccess(context)
+        etarAvailable = TaskProvider.isEtarAvailable(context)
     }
 
 }

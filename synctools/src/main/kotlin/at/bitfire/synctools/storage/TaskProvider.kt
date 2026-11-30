@@ -36,14 +36,16 @@ object TaskProvider {
     }
 
 
-    /** Etar grants its task permissions only to DAVx5 signed with the same certificate. */
-    fun hasEtarAccess(context: Context): Boolean {
+    /** Provider discovery is independent of runtime permission grants. */
+    fun isEtarAvailable(context: Context): Boolean {
         val provider = ProviderName.Etar
-        val pm = context.packageManager
-        return pm.resolveContentProvider(provider.authority, 0)?.packageName == provider.packageName &&
-            pm.checkSignatures(context.packageName, provider.packageName) == PackageManager.SIGNATURE_MATCH &&
-            provider.permissions.all { context.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
+        return context.packageManager.resolveContentProvider(provider.authority, 0)?.packageName == provider.packageName
     }
+
+    /** Both task permissions must be granted before starting sync. */
+    fun hasEtarAccess(context: Context): Boolean =
+        isEtarAvailable(context) &&
+            ProviderName.Etar.permissions.all { context.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
 
     private val logger
         get() = Logger.getLogger(javaClass.name)
@@ -62,7 +64,7 @@ object TaskProvider {
     fun acquireRecentClient(context: Context, name: ProviderName): ContentProviderClient? =
         try {
             if (!hasEtarAccess(context))
-                throw SecurityException("Etar requires matching signature and task permissions")
+                throw SecurityException("Etar task read/write permissions are required")
             checkVersion(context, name)
             context.contentResolver.acquireContentProviderClient(name.authority)
         } catch (e: SecurityException) {

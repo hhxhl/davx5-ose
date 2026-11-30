@@ -45,6 +45,8 @@ import androidx.core.text.HtmlCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import at.bitfire.davdroid.R
+import at.bitfire.davdroid.permissions.PermissionUtils.requiredPermissions
+import at.bitfire.davdroid.ui.composable.PermissionSwitchRow
 import at.bitfire.davdroid.ui.UiUtils.toAnnotatedString
 import at.bitfire.davdroid.ui.composable.AppTheme
 import at.bitfire.davdroid.ui.composable.CardWithImage
@@ -83,7 +85,6 @@ fun TasksCard(
     val showAgain by model.showAgain.collectAsStateWithLifecycle(true)
     TasksCard(
         etarInstalled = model.etarInstalled,
-        etarAccessible = model.etarAccessible,
         showAgain = showAgain,
         onSetShowAgain = model::setShowAgain
     )
@@ -92,7 +93,6 @@ fun TasksCard(
 @Composable
 fun TasksCard(
     etarInstalled: Boolean = false,
-    etarAccessible: Boolean = false,
     showAgain: Boolean,
     onSetShowAgain: (Boolean) -> Unit = {}
 ) {
@@ -114,12 +114,19 @@ fun TasksCard(
             ) {
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(R.string.intro_tasks_etar), style = MaterialTheme.typography.bodyLarge)
-                    Text(stringResource(when {
-                        !etarInstalled -> R.string.intro_tasks_etar_missing
-                        !etarAccessible -> R.string.permissions_etar_signature_required
-                        else -> R.string.intro_tasks_etar_info
-                    }), style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(if (etarInstalled) R.string.intro_tasks_etar_info
+                        else R.string.intro_tasks_etar_missing), style = MaterialTheme.typography.bodyMedium)
                 }
+            }
+
+            if (etarInstalled) {
+                PermissionSwitchRow(
+                    text = stringResource(R.string.permissions_etar_title),
+                    summaryWhenGranted = stringResource(R.string.permissions_etar_granted),
+                    summaryWhenNotGranted = stringResource(R.string.permissions_etar_required),
+                    permissions = TaskProvider.ProviderName.Etar.requiredPermissions(),
+                    modifier = Modifier.padding(top = 12.dp)
+                )
             }
 
             Row(
@@ -161,7 +168,6 @@ fun TasksCard_Preview() {
     AppTheme {
         TasksCard(
             etarInstalled = true,
-            etarAccessible = true,
             showAgain = true
         )
     }

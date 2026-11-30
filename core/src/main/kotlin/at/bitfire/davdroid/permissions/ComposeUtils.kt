@@ -88,7 +88,7 @@ fun rememberPermissionsState(permissions: List<RequiredPermission>): Permissions
         return PermissionsStatus(permissions, granted, denied)
     }
 
-    var status by remember { mutableStateOf(calculateCurrentRequestStatus()) }
+    var status by remember(permissions) { mutableStateOf(calculateCurrentRequestStatus()) }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { result ->
         // When we get a response from the permission request, refresh status
         status = calculateCurrentRequestStatus()
@@ -103,7 +103,7 @@ fun rememberPermissionsState(permissions: List<RequiredPermission>): Permissions
         }
     }
 
-    LifecycleResumeEffect(Unit) {
+    LifecycleResumeEffect(permissions) {
         // When app is resumed, refresh status
         status = calculateCurrentRequestStatus()
         onPauseOrDispose { /*nothing*/ }

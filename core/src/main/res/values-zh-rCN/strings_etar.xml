@@ -4,6 +4,6 @@
     <string name="intro_tasks_etar_missing">请安装支持任务同步的 Etar（1.0.58 或更新版本）。</string>
     <string name="intro_tasks_etar_info">与 Etar 同步任务。</string>
     <string name="permissions_etar_title">Etar 任务</string>
-    <string name="permissions_etar_granted">签名证书一致，已获得访问权限。</string>
-    <string name="permissions_etar_signature_required">Etar 与 DAVx⁵ 必须使用相同的签名证书，并具有任务读写权限。</string>
+    <string name="permissions_etar_granted">已获得任务读写权限。</string>
+    <string name="permissions_etar_required">授予任务读写权限以同步任务。</string>
 </resources>
