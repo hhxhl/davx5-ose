@@ -21,6 +21,7 @@ import at.bitfire.synctools.storage.LocalStorageClient
 import at.bitfire.synctools.storage.TaskProvider
 import at.bitfire.synctools.storage.tasks.DmfsTaskList
 import at.bitfire.synctools.storage.tasks.DmfsTaskListProvider
+import at.bitfire.synctools.storage.tasks.DmfsTasksContract.asSyncAdapter
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -58,9 +59,6 @@ class LocalTaskListStore @AssistedInject constructor(
 
     private fun acquireContentProviderClient(throwOnMissingPermissions: Boolean): ContentProviderClient? {
         return try {
-            if (!TaskProvider.isEtarAvailable(context)) return null
-            if (!TaskProvider.hasEtarAccess(context))
-                throw SecurityException("Etar task read/write permissions are required")
             context.contentResolver.acquireContentProviderClient(authority)
         } catch (e: SecurityException) {
             if (throwOnMissingPermissions) {
@@ -164,11 +162,7 @@ class LocalTaskListStore @AssistedInject constructor(
         if (client == null)
             return
         val values = contentValuesOf(Tasks.ACCOUNT_NAME to newAccount.name)
-        val uri = Tasks.getContentUri(providerName.authority).buildUpon()
-            .appendQueryParameter("caller_is_syncadapter", "true")
-            .appendQueryParameter("account_name", oldAccount.name)
-            .appendQueryParameter("account_type", oldAccount.type)
-            .build()
+        val uri = Tasks.getContentUri(providerName.authority).asSyncAdapter(oldAccount)
         client.update(uri, values, "${Tasks.ACCOUNT_NAME}=?", arrayOf(oldAccount.name))
     }
 

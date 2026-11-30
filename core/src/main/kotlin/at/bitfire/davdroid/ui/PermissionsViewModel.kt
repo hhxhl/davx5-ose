@@ -45,7 +45,7 @@ class PermissionsViewModel @Inject constructor(
             needKeepPermissions = pm.isAutoRevokeWhitelisted
         }
 
-        etarAvailable = TaskProvider.isEtarAvailable(context)
+        etarAvailable = TaskProvider.isAvailable(context, TaskProvider.ProviderName.Etar)
     }
 
 }

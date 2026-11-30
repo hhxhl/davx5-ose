@@ -3,7 +3,7 @@
     <string name="intro_tasks_etar">Etar</string>
     <string name="intro_tasks_etar_missing">请安装支持任务同步的 Etar（1.0.58 或更新版本）。</string>
     <string name="intro_tasks_etar_info">与 Etar 同步任务。</string>
-    <string name="permissions_etar_title">Etar 任务</string>
-    <string name="permissions_etar_granted">已获得任务读写权限。</string>
-    <string name="permissions_etar_required">授予任务读写权限以同步任务。</string>
+    <string name="permissions_etar_title">任务权限</string>
+    <string name="permissions_tasks_status_on">可以同步任务</string>
+    <string name="permissions_tasks_status_off">不进行任务同步</string>
 </resources>

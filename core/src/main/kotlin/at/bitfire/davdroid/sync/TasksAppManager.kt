@@ -14,8 +14,6 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.TaskStackBuilder
 import androidx.core.net.toUri
 import at.bitfire.davdroid.R
-import at.bitfire.davdroid.permissions.PermissionUtils
-import at.bitfire.davdroid.permissions.PermissionUtils.requiredPermissions
 import at.bitfire.davdroid.repository.AccountRepository
 import at.bitfire.davdroid.resource.local.LocalDataStore
 import at.bitfire.davdroid.resource.local.LocalTaskListStore
@@ -69,7 +67,7 @@ class TasksAppManager @Inject constructor(
      * Converts an authority to a [ProviderName], if the authority is known and the provider is installed.
      */
     private fun authorityToProviderName(authority: String): ProviderName? =
-        ProviderName.Etar.takeIf { it.authority == authority && TaskProvider.isEtarAvailable(context) }
+        ProviderName.entries.firstOrNull { it.authority == authority && TaskProvider.isAvailable(context, it) }
 
 
     /**
@@ -77,18 +75,10 @@ class TasksAppManager @Inject constructor(
      */
     @WorkerThread
     fun selectProvider(selectedProvider: ProviderName?) {
-        if (selectedProvider != null && (selectedProvider != ProviderName.Etar || !TaskProvider.isEtarAvailable(context))) {
-            logger.warning("Etar task provider is not installed")
-            return
-        }
         logger.info("Selecting tasks app: $selectedProvider")
 
         val selectedAuthority = selectedProvider?.authority
         settingsManager.putString(Settings.SELECTED_TASKS_PROVIDER, selectedAuthority)
-
-        // check permission
-        if (selectedProvider != null && !PermissionUtils.havePermissions(context, selectedProvider.requiredPermissions()))
-            notificationRegistry.get().notifyPermissions()
 
         // check all accounts and update task sync
         for (accountId in accountRepository.get().getAllBlocking())

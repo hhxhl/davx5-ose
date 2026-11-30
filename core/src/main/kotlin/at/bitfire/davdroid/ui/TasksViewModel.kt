@@ -56,7 +56,7 @@ class TasksViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             packageChangedFlow(context).collect {
-                etarInstalled = TaskProvider.isEtarAvailable(context)
+                etarInstalled = TaskProvider.isAvailable(context, TaskProvider.ProviderName.Etar)
             }
         }
     }

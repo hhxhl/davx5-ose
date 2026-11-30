@@ -3,7 +3,5 @@
     <string name="intro_tasks_etar">Etar</string>
     <string name="intro_tasks_etar_missing">Install the compatible Etar build (1.0.58 or newer).</string>
     <string name="intro_tasks_etar_info">Synchronize tasks with Etar.</string>
-    <string name="permissions_etar_title">Etar tasks</string>
-    <string name="permissions_etar_granted">Task read/write access granted.</string>
-    <string name="permissions_etar_required">Grant task read/write access to synchronize tasks.</string>
+    <string name="permissions_etar_title">Task permissions</string>
 </resources>

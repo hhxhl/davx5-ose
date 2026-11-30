@@ -54,7 +54,7 @@ class TasksAppWatcher @Inject constructor(
 
         if (currentProvider == null) {
             // Select the installed task app even before runtime permissions are granted.
-            val newProvider = TaskProvider.ProviderName.Etar.takeIf { TaskProvider.isEtarAvailable(context) }
+            val newProvider = TaskProvider.ProviderName.entries.firstOrNull { TaskProvider.isAvailable(context, it) }
 
             // Select provider or clear setting and sync if now provider available
             logger.info("Selecting new tasks provider: $newProvider")

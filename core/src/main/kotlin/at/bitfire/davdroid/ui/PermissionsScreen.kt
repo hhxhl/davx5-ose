@@ -190,6 +190,16 @@ fun PermissionsScreen(
                 modifier = Modifier.padding(vertical = 4.dp)
             )
 
+            if (etarAvailable) {
+                PermissionSwitchRow(
+                    text = stringResource(R.string.permissions_etar_title),
+                    summaryWhenGranted = stringResource(R.string.permissions_tasks_status_on),
+                    summaryWhenNotGranted = stringResource(R.string.permissions_tasks_status_off),
+                    permissions = TaskProvider.ProviderName.Etar.requiredPermissions(),
+                    modifier = Modifier.padding(vertical = 4.dp)
+                )
+            }
+
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN)
                 PermissionSwitchRow(
                     text = stringResource(R.string.permissions_local_network_title),
@@ -199,16 +209,6 @@ fun PermissionsScreen(
                     modifier = Modifier.padding(vertical = 4.dp)
                 )
 
-
-            if (etarAvailable) {
-                PermissionSwitchRow(
-                    text = stringResource(R.string.permissions_etar_title),
-                    summaryWhenGranted = stringResource(R.string.permissions_etar_granted),
-                    summaryWhenNotGranted = stringResource(R.string.permissions_etar_required),
-                    permissions = TaskProvider.ProviderName.Etar.requiredPermissions(),
-                    modifier = Modifier.padding(vertical = 4.dp)
-                )
-            }
 
             Text(
                 text = stringResource(R.string.permissions_app_settings_hint),

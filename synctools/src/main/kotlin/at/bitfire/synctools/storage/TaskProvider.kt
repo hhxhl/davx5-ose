@@ -36,16 +36,9 @@ object TaskProvider {
     }
 
 
-    /** Provider discovery is independent of runtime permission grants. */
-    fun isEtarAvailable(context: Context): Boolean {
-        val provider = ProviderName.Etar
-        return context.packageManager.resolveContentProvider(provider.authority, 0)?.packageName == provider.packageName
-    }
-
-    /** Both task permissions must be granted before starting sync. */
-    fun hasEtarAccess(context: Context): Boolean =
-        isEtarAvailable(context) &&
-            ProviderName.Etar.permissions.all { context.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
+    /** Optional task provider discovery; access is enforced by Android when acquired. */
+    fun isAvailable(context: Context, name: ProviderName): Boolean =
+        context.packageManager.resolveContentProvider(name.authority, 0)?.packageName == name.packageName
 
     private val logger
         get() = Logger.getLogger(javaClass.name)
@@ -63,8 +56,6 @@ object TaskProvider {
     @MustBeClosed
     fun acquireRecentClient(context: Context, name: ProviderName): ContentProviderClient? =
         try {
-            if (!hasEtarAccess(context))
-                throw SecurityException("Etar task read/write permissions are required")
             checkVersion(context, name)
             context.contentResolver.acquireContentProviderClient(name.authority)
         } catch (e: SecurityException) {
